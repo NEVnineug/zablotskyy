@@ -33,6 +33,8 @@ BASE = next((a.split("=", 1)[1] if "=" in a else sys.argv[i + 2]
              for i, a in enumerate(sys.argv[1:]) if a.startswith("--base")), "/")
 if not BASE.endswith("/"):
     BASE += "/"
+# --noindex: preview copies (e.g. GitHub Pages) must not compete with the real site in search.
+NOINDEX = "--noindex" in sys.argv
 sys.path.insert(0, SRC)
 
 import data  # noqa: E402  (src/data.py)
@@ -260,7 +262,7 @@ class Renderer:
             return f"{name}-{files[-1]}" if files else name
 
         tpl = self.env.get_template(template)
-        html_out = tpl.render(url=url, asset=asset, img=img, og=og, slug=slug,
+        html_out = tpl.render(url=url, asset=asset, img=img, og=og, slug=slug, noindex_all=NOINDEX,
                               canonical=data.SITE["domain"] + ("/" + slug if slug else "/"), **ctx)
         path = os.path.join(OUT, out or self.out_path(slug))
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -350,7 +352,10 @@ def build():
             f.write(f"  <url><loc>{data.SITE['domain']}/{slug}</loc><lastmod>{date.today()}</lastmod></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(f"User-agent: *\nAllow: /\nSitemap: {data.SITE['domain']}/sitemap.xml\n")
+        if NOINDEX:
+            f.write("User-agent: *\nDisallow: /\n")
+        else:
+            f.write(f"User-agent: *\nAllow: /\nSitemap: {data.SITE['domain']}/sitemap.xml\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print(f"Built {len(r.pages)} pages → {OUT}")
 

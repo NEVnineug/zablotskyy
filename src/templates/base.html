@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ page.title }}</title>
   {% if page.meta %}<meta name="description" content="{{ page.meta }}">{% endif %}
-  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% if page.noindex or noindex_all %}<meta name="robots" content="noindex">{% endif %}
   <link rel="canonical" href="{{ canonical }}">
   <meta name="theme-color" content="#e30613">
   <meta property="og:type" content="website">
