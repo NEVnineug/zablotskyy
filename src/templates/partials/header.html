@@ -1,0 +1,109 @@
+{% from "partials/macros.html" import icon, logo_mark, book_btn with context %}
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__left">
+      <span class="topbar__item">{{ icon("pin") }} Київ · Львів</span>
+      <span class="topbar__item">{{ icon("award") }} З 1998 року</span>
+      <a class="topbar__item" href="{{ url('child-center') }}">{{ icon("child") }} Центр дитячої стоматології</a>
+    </div>
+    <div class="topbar__right">
+      <div class="city-switch" role="group" aria-label="Ваше місто">
+        {% for id, c in cities.items() %}
+        <button type="button" data-city="{{ id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ c.name }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="logo" href="{{ url('') }}" aria-label="{{ site.name }} — на головну">
+      {{ logo_mark() }}
+      <span class="logo__text"><span class="logo__name">Клініка Заблоцького</span><span class="logo__sub">Київ · Львів</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Основна навігація">
+      {% for item in nav.main %}
+      <div class="nav__item">
+        {% if item.mega %}
+        <a class="nav__link" href="{{ url(item.slug) }}" {% if slug == item.slug or slug in service_by_slug %}aria-current="page"{% endif %} aria-haspopup="true">{{ item.title }} {{ icon("chevron") }}</a>
+        <div class="mega" role="region" aria-label="Послуги">
+          <div class="mega__list">
+            {% for s in services %}
+            <a class="mega__link" href="{{ url(s.slug) }}">
+              <span class="mega__icon">{{ icon(s.icon) }}</span>
+              <span><span class="mega__title">{{ s.title }}</span><span class="mega__desc">{{ s.tagline }}</span></span>
+            </a>
+            {% endfor %}
+            <a class="mega__link" href="{{ url('for-everybody') }}">
+              <span class="mega__icon">{{ icon("shield") }}</span>
+              <span><span class="mega__title">Профілактика</span><span class="mega__desc">Щоб проблем із зубами не було</span></span>
+            </a>
+            <a class="mega__link" href="{{ url('services') }}">
+              <span class="mega__icon">{{ icon("arrow") }}</span>
+              <span><span class="mega__title">Усі послуги</span><span class="mega__desc">З фільтром для дітей і дорослих</span></span>
+            </a>
+          </div>
+          <a class="mega__promo" href="{{ url('child-center') }}">
+            {{ img("kid-smile", alt="", sizes="300px") }}
+            <strong>Центр дитячої стоматології</strong>
+            <span>Турбота про зуби від 0 до 18 років</span>
+          </a>
+        </div>
+        {% else %}
+        <a class="nav__link{% if item.kids %} nav__link--kids{% endif %}" href="{{ url(item.slug) }}" {% if slug == item.slug %}aria-current="page"{% endif %}>{% if item.kids %}<span class="dot" aria-hidden="true"></span>{% endif %}{{ item.title }}</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone" href="tel:{{ cities.kyiv.phone }}" data-city-phone>
+        <strong data-city-phone-label>{{ cities.kyiv.phone|phone }}</strong>
+        <span data-city-name>Київ</span>
+      </a>
+      {{ book_btn("Записатися", "btn btn--primary") }}
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="drawer" data-drawer-open>{{ icon("menu") }}</button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="drawer__head">
+      <a class="logo" href="{{ url('') }}">{{ logo_mark() }}<span class="logo__text"><span class="logo__name">Клініка Заблоцького</span><span class="logo__sub">Київ · Львів</span></span></a>
+      <button class="icon-btn" type="button" aria-label="Закрити меню" data-drawer-close>{{ icon("x") }}</button>
+    </div>
+    <div class="drawer__body">
+      <div class="drawer__group">
+        <a class="drawer__link" href="{{ url('child-center') }}">Дітям <small>0–18 років</small></a>
+        <a class="drawer__link" href="{{ url('zablotskyy-system') }}">Система Заблоцького {{ icon("arrow") }}</a>
+      </div>
+      <div class="drawer__group">
+        <div class="drawer__label">Послуги</div>
+        {% for s in services %}
+        <a class="drawer__link" href="{{ url(s.slug) }}">{{ s.title }}</a>
+        {% endfor %}
+        <a class="drawer__link" href="{{ url('for-everybody') }}">Профілактика</a>
+      </div>
+      <div class="drawer__group">
+        <div class="drawer__label">Про клініку</div>
+        {% for a in nav.about %}
+        {% if a.slug not in ("zablotskyy-system", "for-everybody") %}<a class="drawer__link" href="{{ url(a.slug) }}">{{ a.title }}</a>{% endif %}
+        {% endfor %}
+        <a class="drawer__link" href="{{ url('contacts') }}">Контакти</a>
+      </div>
+    </div>
+    <div class="drawer__foot">
+      <div class="city-switch" role="group" aria-label="Ваше місто" style="background: var(--cream); justify-self: start">
+        {% for id, c in cities.items() %}
+        <button type="button" data-city="{{ id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" style="color: var(--ink)">{{ c.name }}</button>
+        {% endfor %}
+      </div>
+      <a class="btn btn--ghost btn--block" href="tel:{{ cities.kyiv.phone }}" data-city-phone>{{ icon("phone") }} <span data-city-phone-label>{{ cities.kyiv.phone|phone }}</span></a>
+      {{ book_btn("Записатися на консультацію", "btn btn--primary btn--block") }}
+    </div>
+  </div>
+</div>

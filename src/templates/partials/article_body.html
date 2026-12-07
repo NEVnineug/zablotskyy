@@ -1,0 +1,110 @@
+{# Shared long-read body for service pages and articles.
+   Expects: page (parsed brief), toc_extra (list of (id, title)), book_kind, book_service #}
+{% from "partials/macros.html" import icon, book_btn, faq_list with context %}
+{% macro blocks(items, light=False) -%}
+  {% for b in items %}
+    {% if b.type == "p" %}<p>{{ b.html }}</p>
+    {% else %}<ul class="checklist{% if light %} checklist--light{% endif %}">{% for i in b["items"] %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+  {% endfor %}
+{%- endmacro %}
+
+<section class="section section--white" style="padding-top: clamp(48px, 6vw, 88px)">
+  <div class="container article-layout">
+    <aside class="toc" aria-label="Зміст сторінки">
+      <p class="toc__title">На цій сторінці</p>
+      <ol data-toc>
+        {% for s in page.sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}
+        {% for id, title in toc_extra %}<li><a href="#{{ id }}">{{ title }}</a></li>{% endfor %}
+      </ol>
+      <div class="toc__cta">
+        {% if toc_cta == "franchise" %}
+        <strong>Обговорімо співпрацю</strong>
+        Розкажемо про формати партнерства, умови та навчання.
+        <a class="btn btn--primary btn--sm btn--block" href="tel:{{ cities.kyiv.phone }}">{{ icon("phone") }}<span>Подзвонити</span></a>
+        {% else %}
+        <strong>Консультація — {{ site.consult_price }} €</strong>
+        Лікар з'ясує причину проблеми та пояснить варіанти лікування і вартість.
+        {{ book_btn("Записатися", "btn btn--primary btn--sm btn--block", kind=book_kind, service=book_service) }}
+        {% endif %}
+      </div>
+    </aside>
+
+    <div class="article-main">
+      {% for s in page.sections %}
+      <section class="article-section" id="{{ s.id }}">
+        <h2>{{ s.title }}</h2>
+        <div class="prose">{{ blocks(s.blocks) }}</div>
+        {% if loop.index == 2 and page.quote_mid %}<blockquote class="quote mt-l">{{ page.quote_mid }}</blockquote>{% endif %}
+      </section>
+      {% endfor %}
+
+      {% if page.steps %}
+      <section class="article-section" id="how">
+        <h2>{{ steps_title or "Як проходить лікування" }}</h2>
+        <ol class="vsteps">
+          {% for st in page.steps %}
+          <li class="vstep">
+            <span class="vstep__num">{{ loop.index }}</span>
+            <div><h3 class="vstep__title">{{ st.title }}</h3>{% if st.text %}<p>{{ st.text }}</p>{% endif %}</div>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      {% if page.list %}
+      <section class="article-section" id="offer">
+        <h2>Що отримує франчайзі</h2>
+        <div class="prose">{{ blocks(page.list) }}</div>
+      </section>
+      {% endif %}
+
+      {% if page.kids %}
+      <section class="article-section" id="kids">
+        <div class="kids-note">
+          <div class="kids-note__head">
+            <span class="kids-note__icon">{{ icon("child") }}</span>
+            <div><p class="eyebrow eyebrow--plain">Для батьків</p><h2>Що важливо знати про дітей</h2></div>
+          </div>
+          <ul class="checklist">{% for k in page.kids %}<li>{{ k }}</li>{% endfor %}</ul>
+          <a class="link-arrow link-arrow--red mt-m" href="{{ url('child-center') }}">Центр дитячої стоматології {{ icon("arrow") }}</a>
+        </div>
+      </section>
+      {% endif %}
+
+      {% if page.guarantee %}
+      <section class="article-section" id="guarantee">
+        <div class="guarantee">
+          <span class="guarantee__icon">{{ icon("shield") }}</span>
+          <div><h2>Гарантія</h2><div class="prose">{{ blocks(page.guarantee) }}</div></div>
+        </div>
+      </section>
+      {% endif %}
+
+      {% if page.prices or page.price_notes %}
+      <section class="article-section" id="prices">
+        <h2>{{ prices_title or "Вартість" }}</h2>
+        {% if page.prices %}
+        <div class="price-list">
+          {% for p in page.prices %}
+          <div class="price-row"><div class="price-row__name">{{ p.name }}</div><div class="price-row__value">{{ p.value }}</div></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if page.price_notes %}
+        <ul class="price-notes">{% for n in page.price_notes %}<li>{{ n }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if price_disclaimer is not defined or price_disclaimer %}<p class="muted small mt-m">Ціни орієнтовні; точну вартість лікар назве після консультації та діагностики. Оплата — у гривнях за курсом.</p>{% endif %}
+      </section>
+      {% endif %}
+
+      {% if page.faq %}
+      <section class="article-section" id="faq">
+        <h2>Часті питання</h2>
+        {{ faq_list(page.faq) }}
+        <a class="link-arrow link-arrow--red mt-l" href="{{ url('faq') }}">Усі питання та відповіді {{ icon("arrow") }}</a>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</section>

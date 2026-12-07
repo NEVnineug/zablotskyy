@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, breadcrumbs, book_btn, service_card, cta_band with context %}
+{% block content %}
+<section class="page-hero" style="padding-bottom: clamp(32px, 4vw, 56px)">
+  <div class="container">
+    {{ breadcrumbs([("Послуги", none)]) }}
+    <div class="section-head section-head--row mt-l" style="margin-bottom: 0">
+      <div>
+        <p class="eyebrow">Послуги</p>
+        <h1 class="h1">Вирішуємо <em>складні</em> проблеми із зубами</h1>
+      </div>
+      <p class="lead" style="max-width: 480px">Не знаєте, що саме вам потрібно? Це нормально. Почніть із консультації — лікар визначить причину проблеми і підбере спеціаліста.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top: 0">
+  <div class="container">
+    <div class="chips" data-filter-group="#services-grid" role="group" aria-label="Фільтр послуг">
+      {% for f in page.filters %}<button type="button" class="chip" data-filter="{{ f.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f.title }}</button>{% endfor %}
+    </div>
+    <div class="grid grid-3 mt-l" id="services-grid">
+      {{ service_card(site.child_link, 0, sizes="(max-width: 1020px) 100vw, 820px", wide=True) }}
+      {% for s in services %}{{ service_card(s, loop.index) }}{% endfor %}
+      {{ service_card(site.articles[0], services|length + 1, sizes="(max-width: 1020px) 100vw, 820px", wide=True) }}
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink">
+  <div class="container">
+    <div class="split split--top">
+      <div class="reveal">
+        <p class="eyebrow">Чого ми не робимо</p>
+        <h2 class="h2">Немає в нашому <em>«меню»</em></h2>
+        <p class="lead mt-m" style="color: rgba(255,255,255,.8)">Маючи необмежені можливості, ми свідомо відмовилися від послуг, які вважаємо шкідливими.</p>
+      </div>
+      <ul class="crosslist reveal" style="--d: .1s; color: rgba(255,255,255,.85); font-size: 18px">
+        <li><strong style="color:#fff">Відбілювання зубів</strong> — вважаємо його шкідливим для здоров'я</li>
+        <li><strong style="color:#fff">«Мости» на здорових зубах</strong> — їх доводиться обточувати; натомість ставимо імплантати</li>
+        <li><strong style="color:#fff">Знімні протези</strong> — навіть за повної відсутності зубів пропонуємо незнімні зуби на імплантатах</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">З чого почати</p><h2 class="h2">Два шляхи — <em>залежно від проблеми</em></h2></div>
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <div class="card__icon">{{ icon("tooth") }}</div>
+        <h3 class="h3">Проста проблема</h3>
+        <p>Випала пломба, болить конкретний зуб, потрібне видалення. Консультація стоматолога на найближчій локації — до 45 хвилин.</p>
+        <div class="btn-row mt-l"><span class="price-chip"><strong>{{ site.consult_price }} €</strong> консультація</span>{{ book_btn("Записатися", "btn btn--dark btn--sm") }}</div>
+      </div>
+      <div class="card card--dark reveal" style="--d: .08s">
+        <div class="card__icon">{{ icon("users") }}</div>
+        <h3 class="h3">Складна або комплексна проблема</h3>
+        <p>Імплантація, прикус, кілька проблем одночасно. КТ, консультація професора Заблоцького, консиліум і план лікування.</p>
+        <div class="btn-row mt-l"><span class="price-chip"><strong>35 + 50 €</strong> КТ і консультація</span><a class="btn btn--light btn--sm" href="{{ url('zablotskyy-system') }}">Система Заблоцького {{ icon("arrow") }}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ cta_band() }}
+{% endblock %}

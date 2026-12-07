@@ -1,0 +1,26 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "MedicalOrganization"],
+      "@id": "{{ site.domain }}/#organization",
+      "name": "{{ site.name }}",
+      "url": "{{ site.domain }}/",
+      "foundingDate": "1998-02-19",
+      "sameAs": ["{{ site.youtube }}", "{{ site.instagram }}", "{{ site.facebook }}", "https://forbes.ua/profile/klinika-zablotskogo-1578"],
+      "founder": {"@type": "Person", "@id": "{{ site.domain }}/#yaroslav-zablotskyy", "name": "Ярослав Заблоцький", "jobTitle": "Доктор медичних наук, професор"},
+      "location": [{% for l in locations %}{"@id": "{{ site.domain }}/#loc-{{ l.id }}"}{% if not loop.last %}, {% endif %}{% endfor %}]
+    }{% for l in locations %},
+    {
+      "@type": ["Dentist", "MedicalClinic"],
+      "@id": "{{ site.domain }}/#loc-{{ l.id }}",
+      "name": "{{ l.name }}, {{ cities[l.city].name }}",
+      "parentOrganization": {"@id": "{{ site.domain }}/#organization"},
+      "address": {"@type": "PostalAddress", "streetAddress": "{{ l.address|replace('"', '') }}", "addressLocality": "{{ cities[l.city].name }}", "addressCountry": "UA"},
+      "email": "{{ l.email }}"{% if l.phones %},
+      "telephone": [{% for p in l.phones %}"{{ p }}"{% if not loop.last %}, {% endif %}{% endfor %}]{% endif %}
+    }{% endfor %}
+  ]
+}
+</script>

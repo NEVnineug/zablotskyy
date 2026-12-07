@@ -1,0 +1,67 @@
+{% from "partials/macros.html" import icon, logo_mark, book_btn with context %}
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a class="logo" href="{{ url('') }}">{{ logo_mark() }}<span class="logo__text"><span class="logo__name">Клініка Заблоцького</span><span class="logo__sub">З 1998 року</span></span></a>
+        <p class="footer__motto">Їсти. Усміхатися.<br>Цілуватися. На все життя!</p>
+        <div class="social">
+          <a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{{ icon("instagram") }}</a>
+          <a href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{{ icon("facebook") }}</a>
+          <a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{{ icon("youtube") }}</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Послуги</div>
+        <ul class="footer__list">
+          {% for s in services %}<li><a href="{{ url(s.slug) }}">{{ s.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title">Пацієнтам</div>
+        <ul class="footer__list">
+          <li><a href="{{ url('child-center') }}">Центр дитячої стоматології</a></li>
+          <li><a href="{{ url('zablotskyy-system') }}">Система Заблоцького</a></li>
+          <li><a href="{{ url('for-everybody') }}">Профілактика</a></li>
+          <li><a href="{{ url('faq') }}">Питання та відповіді</a></li>
+          <li><a href="{{ url('contacts') }}">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title">Клініка</div>
+        <ul class="footer__list">
+          <li><a href="{{ url('about') }}">Чому ми</a></li>
+          <li><a href="{{ url('history') }}">Наша історія</a></li>
+          <li><a href="{{ url('franchise') }}">Франчайзинг</a></li>
+          <li><a href="https://formula.zablotskyy.ua/" target="_blank" rel="noopener">Формула Заблоцького ↗</a></li>
+          <li><a href="{{ site.files.book_prof }}" target="_blank" rel="noopener">Книга професора (PDF) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__locs">
+      {% for cid, c in cities.items() %}
+      <div>
+        <div class="footer__city">{{ c.name }}</div>
+        {% for l in locations if l.city == cid %}
+        <div class="footer__loc">
+          <div>
+            <strong>{{ l.name }}</strong>
+            <span>{{ l.address }}</span><br>
+            <a href="mailto:{{ l.email }}" class="small">{{ l.email }}</a>
+          </div>
+          <div class="phones">
+            {% for p in l.phones %}<a href="tel:{{ p|tel }}">{{ p|phone }}</a>{% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 1998–{{ year }} {{ site.name }}. «Система Заблоцького», «Формула Заблоцького», ZABLOTSKYY та Dental Care Office by Zablotskyy — зареєстровані торговельні марки.</span>
+      <span>Ціни вказано в євро, розрахунок — у гривнях.</span>
+    </div>
+  </div>
+</footer>

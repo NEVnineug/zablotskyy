@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, breadcrumbs, book_btn, call_btn, service_card, loc_card, cta_band with context %}
+{% block og_image %}{{ og(article.image) }}{% endblock %}
+{% block content %}
+{% set is_fr = article.slug == "franchise" %}
+<section class="page-hero">
+  <div class="container">
+    {{ breadcrumbs([("Про клініку", "about"), (article.title, none)] if is_fr else [("Послуги", "services"), (article.title, none)]) }}
+    <div class="page-hero__grid mt-l">
+      <div>
+        <p class="eyebrow">{{ article.eyebrow }}</p>
+        <h1 class="h1">{{ page.title }}</h1>
+        <p class="lead hero__lead">{{ page.lead }}</p>
+        <div class="btn-row hero__cta">
+          {% if is_fr %}
+          <a class="btn btn--primary btn--lg" href="#offer">Що ви отримуєте {{ icon("arrow") }}</a>
+          {{ call_btn("btn btn--ghost btn--lg") }}
+          {% else %}
+          {{ book_btn("Записатися на гігієну", "btn btn--primary btn--lg", service=article.slug) }}
+          <a class="btn btn--ghost btn--lg" href="https://formula.zablotskyy.ua/" target="_blank" rel="noopener">Формула Заблоцького {{ icon("arrow-up") }}</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="page-hero__media">
+        {{ img(article.image, alt=article.title, sizes="(max-width: 960px) 100vw, 600px", priority=True) }}
+        <div class="page-hero__badge">
+          <span class="mega__icon">{{ icon(article.icon) }}</span>
+          <span><strong>{{ article.tagline }}</strong><span>{{ article.short }}</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if page.facts %}
+<section class="section section--tight" style="padding-top: 0">
+  <div class="container">
+    <div class="fact-row fact-row--sm" style="--cols: 4">
+      {% for f in page.facts[:4] %}
+      <div class="fact reveal" style="--d: {{ loop.index0 * 0.06 }}s"><div class="fact__value">{{ f.value }}</div><div class="fact__label">{{ f.label }}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% set toc_extra = [] %}
+{% if page.list %}{% set _ = toc_extra.append(("offer", "Що отримує франчайзі")) %}{% endif %}
+{% if page.steps %}{% set _ = toc_extra.append(("how", "Етапи співпраці" if is_fr else "Як це працює")) %}{% endif %}
+{% if page.prices or page.price_notes %}{% set _ = toc_extra.append(("prices", "Умови ліцензії" if is_fr else "Вартість")) %}{% endif %}
+{% set steps_title = "Етапи співпраці" if is_fr else none %}
+{% set prices_title = "Умови ліцензії" if is_fr else "Скільки коштує профілактика — і скільки лікування" %}
+{% set price_disclaimer = not is_fr %}
+{% set toc_cta = "franchise" if is_fr else "" %}
+{% set book_kind = "" %}
+{% set book_service = article.slug %}
+{% include "partials/article_body.html" %}
+
+{% if not is_fr %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Dental Care Offices</p><h2 class="h2">Де нас <em>знайти</em></h2></div>
+    <div class="grid grid-3">{% for l in locations if l.kind != "clinic" %}{{ loc_card(l) }}{% endfor %}</div>
+  </div>
+</section>
+{{ cta_band(title="Запишіться на професійну гігієну", text="Регулярна гігієна раз на пів року коштує в рази менше, ніж лікування. Ми нагадаємо про наступний візит.") }}
+{% else %}
+{{ cta_band(title="Обговорімо співпрацю", text="Розкажемо про консалтинг, Академію Заблоцького та франшизу «Клініка Заблоцького» — і про те, який формат підійде саме вам.", eyebrow="Партнерство", show_book=False, show_price=False) }}
+{% endif %}
+{% endblock %}

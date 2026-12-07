@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, breadcrumbs, book_btn, call_btn, faq_list, loc_card, cta_band with context %}
+{% block og_image %}kids-room-1600{% endblock %}
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="kids-hero">
+  <span class="kids-hero__blob kids-hero__blob--1" aria-hidden="true"></span>
+  <span class="kids-hero__blob kids-hero__blob--2" aria-hidden="true"></span>
+  <div class="container">
+    {{ breadcrumbs([("Центр дитячої стоматології", none)]) }}
+    <div class="kids-hero__grid">
+      <div>
+        <p class="eyebrow">Центр дитячої стоматології · Київ · Львів</p>
+        <h1 class="kids-hero__title">Щоб діти <span class="hl">усміхалися</span>, а&nbsp;не&nbsp;<em>плакали</em></h1>
+        <p class="lead">За 25 років роботи з маленькими пацієнтами ми створили унікальну систему турботи про дітей від 0 до 18 років — щоб вони виросли з красивими та здоровими зубами. Лікування безболісне, а кожен візит — спокійний для батьків.</p>
+        <div class="btn-row hero__cta">
+          {{ book_btn("Записати дитину", "btn btn--primary btn--lg", kind="child") }}
+          {{ call_btn("btn btn--ghost btn--lg") }}
+        </div>
+        <div class="age-badges">
+          <span class="pill">{{ icon("child") }} Від 0 до 18 років</span>
+          <span class="pill">{{ icon("euro") }} Консультація 15 € · 45 хв</span>
+          <span class="pill">{{ icon("moon") }} Лікування уві сні</span>
+          <span class="pill">{{ icon("game") }} Ігрова зона</span>
+        </div>
+      </div>
+      <div class="kids-hero__visual">
+        <div class="kids-hero__photo">{{ img("kid-smile", alt="Усміхнений хлопчик у кріслі дитячого стоматолога", sizes="(max-width: 960px) 90vw, 520px", priority=True) }}</div>
+        <img class="kids-hero__char kids-hero__char--bunny" src="{{ asset('img/char-bunny.webp') }}" alt="" width="360" height="565">
+        <img class="kids-hero__char kids-hero__char--fluffy" src="{{ asset('img/char-fluffy.webp') }}" alt="" width="360" height="275">
+        <div class="kids-hero__sticker">
+          <span class="ico">{{ icon("bell") }}</span>
+          <span><strong>Система нагадувань</strong><span>Ми нагадаємо про кожен важливий візит</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="section section--tight section--white">
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stat"><div class="stat__value"><span data-count="25">25</span><small>років</small></div><div class="stat__label">роботи з маленькими пацієнтами</div></div>
+      <div class="stat"><div class="stat__value">0–18</div><div class="stat__label">років — система турботи від перших зубів до дорослого прикусу</div></div>
+      <div class="stat"><div class="stat__value"><span data-count="500">500</span><small>+</small></div><div class="stat__label">лікувань під наркозом щороку, найчастіше у 2–5 років</div></div>
+      <div class="stat"><div class="stat__value"><span data-count="20">20</span><small>зубів</small></div><div class="stat__label">можна вилікувати за один візит, поки дитина спить</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PILLARS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Наш підхід</p>
+        <h2 class="h2">Ми не просто лікуємо <em>дітям зуби</em></h2>
+      </div>
+      <p class="lead" style="max-width: 520px">Комплексний догляд, який ми пропонуємо, і ваше регулярне дотримання правил догляду вдома закладуть надійний фундамент здоров'я зубів дитини на все життя.</p>
+    </div>
+    <div class="kid-pillars">
+      <article class="kid-pillar kid-pillar--sun reveal">
+        <div class="kid-pillar__icon">{{ icon("shield") }}</div>
+        <h3>Профілактика і прикус з раннього віку</h3>
+        <p>Робимо все для ефективної профілактики карієсу та контролюємо правильний розвиток прикусу. Пріоритет — безболісне лікування і спокійні для батьків візити.</p>
+      </article>
+      <article class="kid-pillar kid-pillar--sky reveal" style="--d: .08s">
+        <div class="kid-pillar__icon">{{ icon("hand") }}</div>
+        <h3>Шанс для дітей з особливими потребами</h3>
+        <p>Діти з хворобою Дауна, ДЦП, аутизмом, олігофренією часто чують відмову і від стоматологів, і від анестезіологів. Наш досвід дає змогу лікувати їх під наркозом.</p>
+      </article>
+      <article class="kid-pillar kid-pillar--mint reveal" style="--d: .16s">
+        <div class="kid-pillar__icon">{{ icon("sparkle") }}</div>
+        <h3>Захист від складного лікування в майбутньому</h3>
+        <p>Наша система профілактики захищає підлітків від коронок і протезування в дорослому житті. Профілактика — найкраща інвестиція в майбутнє.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HEALTH RULER ============ -->
+<section class="section section--white" id="liniyka">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">Лінійка стоматологічного здоров'я дитини</p>
+      <h2 class="h2">Коли і навіщо вести дитину <em>до лікаря</em></h2>
+      <p class="lead">Ми розробили лінійку, щоб ви завжди знали, що важливо саме зараз. Оберіть вік дитини.</p>
+    </div>
+
+    <div class="ruler reveal" data-tabs data-tabs-scroll>
+      <div class="ruler__bands" aria-hidden="true">
+        {% for b in page.bands %}
+        <div class="ruler__band"><div class="ruler__bar ruler__bar--{{ loop.index }}" style="--from: {{ b.from }}">{{ icon(b.icon) }}{{ b.text }}</div></div>
+        {% endfor %}
+      </div>
+      <div class="ruler__ages" role="tablist" aria-label="Вік дитини">
+        {% for st in page.ruler %}
+        <button class="ruler__age" role="tab" id="rt-{{ loop.index }}" aria-controls="rp-{{ loop.index }}" aria-selected="{{ 'true' if loop.index == 2 else 'false' }}" tabindex="{{ 0 if loop.index == 2 else -1 }}">
+          <span class="knob"></span><span class="label">{{ st.age }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="ruler__panel">
+        {% for st in page.ruler %}
+        <div class="ruler__card" role="tabpanel" id="rp-{{ loop.index }}" aria-labelledby="rt-{{ loop.index }}" {% if loop.index != 2 %}hidden{% endif %}>
+          <div class="ruler__card-icon">{{ icon(st.icon) }}</div>
+          <div>
+            <span class="tag tag--kids">{{ st.age }} · {{ st.tag }}</span>
+            <h3>{{ st.title }}</h3>
+            <p>{{ st.text }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="parents-note mt-xl reveal">
+      <p class="big">Саме ви, батьки, відповідальні за чищення зубів вашої дитини <em>до 10 років</em>.</p>
+      <img src="{{ asset('img/char-girl.webp') }}" alt="" loading="lazy" width="220" height="410">
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSULTATION ============ -->
+<section class="section" id="konsultatsiya">
+  <div class="container split split--wide-left">
+    <div class="reveal">
+      <p class="eyebrow">Консультація — наша родзинка</p>
+      <h2 class="h2">Пояснюємо кожен крок і&nbsp;<em>мету наступного візиту</em></h2>
+      <div class="stack mt-m" style="--stack: 1em">
+        <p class="lead">Ми обговорюємо з батьками, що відбувається з дитиною зараз, як вона розвиватиметься надалі, як правильно доглядати за її зубами, коли і до якого спеціаліста звертатися.</p>
+        <p>Після кожного візиту пояснюємо, що зроблено, і обов'язково обговорюємо мету наступного — навіть якщо він аж через шість місяців. Діалог із батьками часто має продовження: на консультацію рідко приходять тато й мама разом — частіше хтось один, бабуся, дідусь або навіть няня.</p>
+        <p>Тому у складних випадках — коли йдеться про лікування під наркозом чи встановлення стоматологічного апарата — ми радимо ще одну консультацію, краще за участі всієї родини. Цей висновок підказав нам власний багаторічний досвід: рішення має ухвалювати той, хто знає всю картину.</p>
+      </div>
+    </div>
+    <div class="consult-card reveal" style="--d: .1s">
+      <span class="tag tag--kids">Консультація дитячого стоматолога</span>
+      <div class="consult-card__price mt-m">15 € <small>/ 45 хвилин</small></div>
+      <div class="consult-card__meta">
+        <span class="pill">{{ icon("clock") }} Без поспіху</span>
+        <span class="pill">{{ icon("clipboard") }} План на майбутнє</span>
+        <span class="pill">{{ icon("euro") }} Розрахунок у гривнях</span>
+      </div>
+      <p class="muted small">З дитиною може прийти будь-хто з дорослих:</p>
+      <div class="who mt-s">
+        <span>{{ icon("users") }} Мама або тато</span>
+        <span>{{ icon("heart") }} Бабуся чи дідусь</span>
+        <span>{{ icon("hand") }} Няня</span>
+        <span>{{ icon("users") }} Уся родина</span>
+      </div>
+      <hr>
+      {{ book_btn("Записати дитину на консультацію", "btn btn--primary btn--block btn--lg", kind="child") }}
+    </div>
+  </div>
+</section>
+
+<!-- ============ REMINDERS ============ -->
+<section class="section section--sky">
+  <div class="container split split--reverse-mobile">
+    <div class="reveal">
+      <div class="phone-mock" aria-hidden="true">
+        <div class="phone-mock__screen">
+          <span class="phone-mock__notch"></span>
+          <div class="phone-mock__time">9:41</div>
+          <div class="phone-mock__date">Вівторок, 14 квітня</div>
+          {% for r in page.reminders %}
+          <div class="notif">
+            <span class="notif__icon">{{ icon("bell") }}</span>
+            <span><strong>Клініка Заблоцького <small>{{ ["зараз", "1 год", "вчора", "пн"][loop.index0] }}</small></strong>{{ r.title }}. {{ r.text }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="--d: .1s">
+      <p class="eyebrow">Система нагадувань</p>
+      <h2 class="h2">Ви живете в сучасному ритмі. <em>Ми пам'ятаємо за вас</em></h2>
+      <p class="lead mt-m">Батьки наших пацієнтів — люди, які живуть у світі, повному метушні й складних завдань. Тому ми розробили спеціальні системи нагадувань:</p>
+      <div class="reminders mt-l">
+        {% for r in page.reminders %}
+        <div class="reminder">
+          <span class="reminder__icon">{{ icon(r.icon) }}</span>
+          <span><strong>{{ r.title }}</strong><span>{{ r.text }}</span></span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANESTHESIA & SPECIAL NEEDS ============ -->
+<section class="section" id="narkoz">
+  <div class="container">
+    <div class="special-needs reveal">
+      <div class="special-needs__body">
+        <p class="eyebrow">Лікування під наркозом та складні діти</p>
+        <h2 class="h2">Іноді найкращий візит — той, якого дитина <em class="light" style="color: var(--sun)">не пам'ятає</em></h2>
+        <p class="mt-m">Коли потрібно лікувати багато хворих зубів у маленької дитини (іноді всі 20!) або неможливо досягти співпраці зі старшою дитиною, допомогу надаємо під загальним знеболенням. Це дає змогу мінімізувати неприємні відчуття і вилікувати всі зуби за один візит.</p>
+        <p class="small" style="color: rgba(255,255,255,.6)">Для дітей використовуємо сучасні препарати з дією до 3 годин, тому лікування зазвичай займає два візити. Анестезіолог і анестезист — поруч весь час.</p>
+        <div class="indications">
+          {% for i in page.indications %}
+          <div class="indication">{{ icon("check") }}<span>{{ i }}</span></div>
+          {% endfor %}
+        </div>
+        <div class="btn-row mt-l">
+          <a class="btn btn--sun" href="{{ url('vse-pid-narkozom') }}">Як ми проводимо наркоз {{ icon("arrow") }}</a>
+          {{ book_btn("Обговорити з лікарем", "btn btn--ghost-light", kind="child", service="vse-pid-narkozom") }}
+        </div>
+      </div>
+      <div class="special-needs__media">{{ img("surgery-room", alt="Операційна з наркозно-дихальною апаратурою", sizes="(max-width: 960px) 100vw, 520px") }}</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMFORT / GALLERY ============ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Атмосфера</p>
+        <h2 class="h2">Комфортно з перших хвилин — <em>і дітям, і батькам</em></h2>
+      </div>
+      <p class="lead" style="max-width: 500px">У львівському центрі для найменших пацієнтів є окрема ігрова зона з приставками, ігровими столиками й безліччю іграшок. Там цікаво навіть батькам!</p>
+    </div>
+    <div class="gallery">
+      <figure class="frame reveal">{{ img("kids-zone-lviv", alt="Ігрова зона в Центрі дитячої стоматології у Львові", sizes="(max-width: 760px) 100vw, 700px") }}<figcaption class="frame__caption">Ігрова зона · Львів</figcaption></figure>
+      <figure class="frame reveal" style="--d: .06s">{{ img("kids-room", alt="Кольорова дитяча кімната очікування", sizes="(max-width: 760px) 50vw, 500px") }}<figcaption class="frame__caption">Кімната очікування</figcaption></figure>
+      <figure class="frame reveal" style="--d: .12s">{{ img("kids-wall", alt="Стіна з персонажами книжки «Чисті зуби не хворіють»", sizes="(max-width: 760px) 50vw, 500px") }}<figcaption class="frame__caption">Наші герої на стінах</figcaption></figure>
+      <figure class="frame reveal">{{ img("kids-cabinet", alt="Дитячий лікувальний кабінет із блакитним кріслом", sizes="(max-width: 760px) 50vw, 700px") }}<figcaption class="frame__caption">Дитячий кабінет</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Для всієї родини</p>
+      <h2 class="h2">Книжки й пісенька, які <em>допомагають чистити зуби</em></h2>
+      <p class="lead">Більшість людей думає: якщо дитина не скаржиться на зубний біль, то її зуби здорові. Ці матеріали допоможуть подивитися інакше.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="stack">
+        <a class="resource reveal" href="{{ site.files.book_prof }}" target="_blank" rel="noopener">
+          <span class="resource__cover">{{ img("book-prof", alt="Обкладинка книги «Дитячі зуби — дорослі відповіді»", sizes="120px") }}</span>
+          <span>
+            <h3>«Чому я ЗА дітей, які усміхаються, та ПРОТИ дітей, які плачуть»</h3>
+            <p>Книга професора Ярослава Заблоцького — «Дитячі зуби — дорослі відповіді». Оригінал отримаєте в подарунок під час візиту. Найкращий подарунок для сина, доньки, зятя чи невістки!</p>
+            <span class="link-arrow link-arrow--red">{{ icon("download") }} Завантажити PDF</span>
+          </span>
+        </a>
+        <a class="resource reveal" style="--d: .08s" href="{{ site.files.book_kids }}" target="_blank" rel="noopener">
+          <span class="resource__cover">{{ img("book-kids", alt="Обкладинка дитячої книжки «Чисті зуби не хворіють»", sizes="120px") }}</span>
+          <span>
+            <h3>«Чисті зуби не хворіють»</h3>
+            <p>Книжечка з кольоровими малюнками, яку для ваших дітей написала наш дитячий лікар Віталія Розман. З нею знайомі зайчик, Пухнастик і їхні друзі.</p>
+            <span class="link-arrow link-arrow--red">{{ icon("download") }} Завантажити PDF</span>
+          </span>
+        </a>
+      </div>
+      <div class="reveal" style="--d: .12s">
+        <div class="video" data-youtube="BYnfTa8vBNk">
+          <button type="button" aria-label="Відтворити пісеньку про чищення зубів"><span class="play">{{ icon("play") }}</span></button>
+          {{ img("book-reading", alt="", sizes="(max-width: 680px) 100vw, 600px") }}
+          <span class="video__label">{{ icon("music") }} Пісенька для чищення зубів</span>
+        </div>
+        <p class="mt-m">Донька професора, <strong>Олена Заблоцька</strong> — лікар-стоматолог і мама двох дітей — написала пісеньку і виконала її разом з онукою Діаною. Вмикайте її дітям, коли вони чистять зуби!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESPONSIBILITY ============ -->
+<section class="section section--ink">
+  <div class="container container--narrow center">
+    <p class="eyebrow eyebrow--light" style="justify-content: center">Відповідальність перед дітьми</p>
+    <p class="quote reveal" style="color: #fff">Діти виростуть і запитають, чому в них нерівні зуби і так багато пломб. Рішення відвідувати стоматолога у вашій сім'ї ухвалюєте <em style="color: var(--sun); font-style: italic">ви, а не ваші діти</em>.</p>
+    <p class="mt-l" style="color: rgba(255,255,255,.6)">— професор Ярослав Заблоцький, лікар, батько і дідусь</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section">
+  <div class="container split split--top split--wide-right">
+    <div class="reveal">
+      <p class="eyebrow">Питання батьків</p>
+      <h2 class="h2">Відповідаємо <em>чесно</em></h2>
+      <p class="lead mt-m">Не знайшли відповіді? Запитайте на консультації — ми виділяємо на неї 45 хвилин саме для цього.</p>
+      <div class="btn-row mt-l">
+        <a class="btn btn--ghost" href="{{ url('faq') }}">Усі питання {{ icon("arrow") }}</a>
+      </div>
+      <img src="{{ asset('img/char-fluffy.webp') }}" alt="" loading="lazy" width="360" height="275" style="width: 200px; margin-top: 48px" class="hide-mobile">
+    </div>
+    {{ faq_list(page.faq) }}
+  </div>
+</section>
+
+<!-- ============ LOCATIONS ============ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Де нас знайти</p>
+        <h2 class="h2">Дитячий прийом у <em>Києві та Львові</em></h2>
+      </div>
+      <a class="link-arrow" href="{{ url('contacts') }}">Усі адреси {{ icon("arrow") }}</a>
+    </div>
+    <div class="grid grid-2">
+      {% for l in locations if l.kids %}{{ loc_card(l) }}{% endfor %}
+    </div>
+    <p class="muted small mt-m">Профілактику карієсу в дітей також проводять у Dental Care Offices — у ТЦ «Гулівер» (Київ) та БЦ «Optima Plaza» (Львів).</p>
+  </div>
+</section>
+
+{{ cta_band("Запишіть дитину на першу консультацію", "45 хвилин спокійної розмови з дитячим стоматологом: що відбувається зараз, як дитина розвиватиметься, коли й до кого звертатися далі.", kind="child", eyebrow="Запис дитини") }}
+
+{% endblock %}

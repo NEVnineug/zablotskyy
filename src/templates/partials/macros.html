@@ -1,0 +1,120 @@
+{% macro icon(name, cls="") -%}
+<svg class="{{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro logo_mark() -%}
+<svg class="logo__mark" viewBox="0 0 90 90" aria-hidden="true"><path fill="#E30613" d="M45-.1c24.9 0 45 20.1 45 45s-20.1 45-45 45-45-20.1-45-45S20.1-.1 45-.1z"/><path fill="#fff" d="M75.4 29.2C75 28.4 73.5 26 70.9 26h-.1c-5.4 0-10.9.1-16.3.5-1.8.2-3.8.2-5.6.3-10.8.9-22.3 2-34 3.5v.3h.1l.8 1v.2c3.5-.2 7.1-.4 10.5-.6 11-.6 22.4-1.2 33.5-1 3.2.1 5.5 1 6.8 2.7-3.3 2.4-7.1 4.2-10.8 6-.9.4-1.7.8-2.6 1.2-.3.2-.7.3-1 .4-1.3.6-2.7 1.1-3.3 2.5-.6 1.2.1 2.5.6 3.5 1 1.6 2.3 3 3.5 4.4 1.1 1.2 2.2 3 3.1 4.4-1.3 4-5.9 6.5-10 6.5h-.1l-3.2-.7C33.7 60.2 26 56.9 20.5 52l-.2-.3-.1.1-.3.4c-.5.8-1.2 1.7-.5 2.7 1.7 2.2 4.3 3.3 6.8 4.4l.4.1c6.4 2.5 12.7 4 18.6 4.3h.7c2.1 0 7.2-.2 7.4-.3 2.6-.5 5.7-1.4 7.8-3.9 1.6-2 1.7-5 .4-7.4-.8-1.3-1.7-2.6-2.6-3.8-1-1.3-1.9-2.7-2.8-4.1.4-.2.7-.4 1.1-.6 1.3-.8 2.7-1.6 4.2-2.2 4.6-2.1 9.2-4.4 13.2-7 2.8-1.1 2.5-3.4 1.8-5.2z"/></svg>
+{%- endmacro %}
+
+{% macro breadcrumbs(items) -%}
+<nav class="breadcrumbs" aria-label="Навігація">
+  <ol>
+    <li><a href="{{ url('') }}">Головна</a></li>
+    {% for title, target in items %}
+      {% if target is none %}<li aria-current="page">{{ title }}</li>{% else %}<li><a href="{{ url(target) }}">{{ title }}</a></li>{% endif %}
+    {% endfor %}
+  </ol>
+</nav>
+{%- endmacro %}
+
+{% macro book_btn(label="Записатися на консультацію", cls="btn btn--primary", kind="", service="") -%}
+<button type="button" class="{{ cls }}" data-book{% if kind %} data-book-kind="{{ kind }}"{% endif %}{% if service %} data-book-service="{{ service }}"{% endif %}>{{ icon("calendar") }}<span>{{ label }}</span></button>
+{%- endmacro %}
+
+{% macro call_btn(cls="btn btn--ghost", label=None) -%}
+<a class="{{ cls }}" href="tel:{{ cities.kyiv.phone }}" data-city-phone>{{ icon("phone") }}<span data-city-phone-label>{{ label or (cities.kyiv.phone|phone) }}</span></a>
+{%- endmacro %}
+
+{% macro service_tile(s, i=0) -%}
+<a class="service-tile reveal" style="--d: {{ (i % 4) * 0.06 }}s" href="{{ url(s.slug) }}" data-audience="{{ s.audience|join(' ') }}">
+  <span class="service-tile__icon">{{ icon(s.icon) }}</span>
+  <span class="service-tile__title">{{ s.title }}</span>
+  <span class="service-tile__tagline">{{ s.tagline }}</span>
+  <span class="service-tile__desc">{{ s.short }}</span>
+  <span class="service-tile__arrow">{{ icon("arrow-up") }}</span>
+</a>
+{%- endmacro %}
+
+{% macro service_card(s, i=0, sizes="(max-width: 680px) 100vw, (max-width: 1020px) 50vw, 400px", wide=False) -%}
+<a class="service-card{% if wide %} service-card--wide{% endif %} reveal" style="--d: {{ (i % 3) * 0.08 }}s" href="{{ url(s.slug) }}" data-audience="{{ s.audience|join(' ') }}">
+  <span class="service-card__media">
+    {{ img(s.image, alt="", sizes=sizes) }}
+    {% if 'kids' in s.audience and 'adult' not in s.audience %}<span class="tag tag--kids">Дітям</span>
+    {% elif 'prevention' in s.audience %}<span class="tag tag--prevention">Профілактика</span>
+    {% elif 'surgery' in s.audience %}<span class="tag tag--surgery">Хірургія</span>
+    {% elif 'kids' in s.audience %}<span class="tag tag--kids">Дітям і дорослим</span>
+    {% else %}<span class="tag tag--adult">Дорослим</span>{% endif %}
+  </span>
+  <span class="service-card__body">
+    <span class="service-card__title">{{ s.title }}</span>
+    <span class="service-card__tagline">{{ s.tagline }}</span>
+    <span class="service-card__desc">{{ s.short }}</span>
+    <span class="service-card__more"><span class="link-arrow link-arrow--red">Детальніше {{ icon("arrow") }}</span></span>
+  </span>
+</a>
+{%- endmacro %}
+
+{% macro loc_card(l, show_image=True) -%}
+<article class="loc-card reveal" data-city="{{ l.city }}">
+  {% if show_image %}
+  <div class="loc-card__media">
+    {{ img(l.image, alt=l.name ~ ", " ~ l.address, sizes="(max-width: 680px) 100vw, 420px") }}
+    {% if l.kind == "clinic" %}<span class="tag tag--surgery">Медичний центр</span>{% else %}<span class="tag tag--prevention">Dental Care Office</span>{% endif %}
+  </div>
+  {% endif %}
+  <div class="loc-card__body">
+    <div>
+      <div class="loc-card__name">{{ l.name }}</div>
+      <div class="muted small">{{ l.subtitle }}</div>
+    </div>
+    <div class="loc-card__rows">
+      <div class="loc-card__row">{{ icon("pin") }}<span>{{ cities[l.city].name }}, {{ l.address }}</span></div>
+      {% for p in l.phones %}
+      <div class="loc-card__row">{{ icon("phone") }}<a href="tel:{{ p|tel }}">{{ p|phone }}</a></div>
+      {% endfor %}
+      <div class="loc-card__row">{{ icon("mail") }}<a href="mailto:{{ l.email }}">{{ l.email }}</a></div>
+    </div>
+    <div class="loc-card__actions">
+      <a class="btn btn--ghost btn--sm" href="{{ l.map }}" target="_blank" rel="noopener">{{ icon("pin") }} Маршрут</a>
+      {% if l.phones %}<a class="btn btn--dark btn--sm" href="tel:{{ l.phones[0]|tel }}">{{ icon("phone") }} Подзвонити</a>{% endif %}
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro faq_list(items, cls="") -%}
+<div class="accordion {{ cls }}">
+  {% for f in items %}
+  <details class="acc reveal" style="--d: {{ (loop.index0 % 4) * 0.05 }}s"{% if f.cat %} data-cat="{{ f.cat }}"{% endif %}>
+    <summary>{{ f.q }}</summary>
+    <div class="acc__body">
+      <p>{{ f.a }}</p>
+      {% if f.link %}<a class="link-arrow link-arrow--red" href="{{ url(f.link) }}">Детальніше {{ icon("arrow") }}</a>{% endif %}
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro cta_band(title="Почніть із консультації", text="Лікар з'ясує причину проблеми, пояснить варіанти лікування, його тривалість і вартість. Ніколи не записуйтеся на лікування без попередньої консультації.", kind="", eyebrow="Запис", show_book=True, show_price=True) -%}
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <p class="eyebrow eyebrow--light">{{ eyebrow }}</p>
+        <h2 class="h2">{{ title }}</h2>
+        <p class="lead mt-m" style="color: rgba(255,255,255,.86); max-width: 620px">{{ text }}</p>
+        <div class="btn-row mt-l">
+          {% if show_book %}{{ book_btn("Записатися онлайн", "btn btn--light btn--lg", kind=kind) }}{% endif %}
+          {{ call_btn("btn btn--ghost-light btn--lg") }}
+        </div>
+        {% if show_price %}<div class="cta-band__chips">
+          <span class="price-chip"><strong>{{ site.consult_price }} €</strong> консультація</span>
+          <span class="price-chip">{{ icon("clock") }} {{ site.consult_duration }}</span>
+        </div>{% endif %}
+      </div>
+      <img class="cta-band__mascot" src="{{ asset('img/mascot.webp') }}" alt="" loading="lazy" width="520" height="793">
+    </div>
+  </div>
+</section>
+{%- endmacro %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, breadcrumbs, book_btn, call_btn, service_card, cta_band with context %}
+{% block og_image %}{{ og(service.image) }}{% endblock %}
+{% block content %}
+{% set kids_only = 'kids' in service.audience and 'adult' not in service.audience %}
+<section class="page-hero">
+  <div class="container">
+    {{ breadcrumbs([("Послуги", "services"), (service.title, none)]) }}
+    <div class="page-hero__grid mt-l">
+      <div>
+        <p class="eyebrow">{{ service.tagline }}</p>
+        <h1 class="h1">{{ page.title }}</h1>
+        <p class="lead hero__lead">{{ page.lead }}</p>
+        <div class="btn-row hero__cta">
+          {{ book_btn("Записатися на консультацію", "btn btn--primary btn--lg", kind=("child" if kids_only else ""), service=service.slug) }}
+          {{ call_btn("btn btn--ghost btn--lg") }}
+        </div>
+        <div class="hero__meta">
+          <span class="pill">{{ icon("euro") }} Консультація {{ site.consult_price }} €</span>
+          <span class="pill">{{ icon("clock") }} {{ site.consult_duration }}</span>
+          <span class="pill">{{ icon("pin") }} Київ · Львів</span>
+        </div>
+      </div>
+      <div class="page-hero__media">
+        {{ img(service.image, alt=service.title, sizes="(max-width: 960px) 100vw, 600px", priority=True) }}
+        <div class="page-hero__badge">
+          <span class="mega__icon">{{ icon(service.icon) }}</span>
+          <span><strong>{{ service.title }}</strong><span>{{ service.short }}</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if page.facts %}
+<section class="section section--tight" style="padding-top: 0">
+  <div class="container">
+    <div class="fact-row" style="--cols: {{ [page.facts|length, 4]|min }}">
+      {% for f in page.facts[:4] %}
+      <div class="fact reveal" style="--d: {{ loop.index0 * 0.06 }}s"><div class="fact__value">{{ f.value }}</div><div class="fact__label">{{ f.label }}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% set toc_extra = [] %}
+{% if page.steps %}{% set _ = toc_extra.append(("how", "Як проходить лікування")) %}{% endif %}
+{% if page.kids %}{% set _ = toc_extra.append(("kids", "Дітям")) %}{% endif %}
+{% if page.guarantee %}{% set _ = toc_extra.append(("guarantee", "Гарантія")) %}{% endif %}
+{% if page.prices %}{% set _ = toc_extra.append(("prices", "Вартість")) %}{% endif %}
+{% if page.faq %}{% set _ = toc_extra.append(("faq", "Часті питання")) %}{% endif %}
+{% set book_kind = "child" if kids_only else "" %}
+{% set book_service = service.slug %}
+{% include "partials/article_body.html" %}
+
+{% if related %}
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div><p class="eyebrow">Також може знадобитися</p><h2 class="h2">Пов'язані <em>теми</em></h2></div>
+      <a class="btn btn--ghost" href="{{ url('services') }}">Усі послуги {{ icon("arrow") }}</a>
+    </div>
+    <div class="grid grid-3">{% for s in related %}{{ service_card(s, loop.index0) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{{ cta_band(kind=("child" if kids_only else "")) }}
+{% endblock %}

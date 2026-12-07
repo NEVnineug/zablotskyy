@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, book_btn, call_btn, service_card, loc_card, cta_band with context %}
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="home-hero">
+  <div class="container home-hero__grid">
+    <div>
+      <p class="eyebrow">Стоматологія професора Заблоцького · з 1998 року</p>
+      <h1 class="home-hero__title"><span>Їсти.</span><span>Усміхатися.</span><span>Цілуватися.</span></h1>
+      <p class="lead home-hero__lead">Ми не просто лікуємо зуби і не просто вставляємо імплантати. Ми повертаємо людям, які мають проблеми із зубами, можливість цілуватися, усміхатися й насолоджуватися їжею — у Києві та Львові.</p>
+      <div class="btn-row hero__cta">
+        {{ book_btn("Записатися на консультацію", "btn btn--primary btn--lg") }}
+        <a class="btn btn--ghost btn--lg" href="{{ url('zablotskyy-system') }}">Як ми працюємо {{ icon("arrow") }}</a>
+      </div>
+      <div class="hero__meta">
+        <span class="pill">{{ icon("pin") }} Київ · Львів</span>
+        <span class="pill">{{ icon("users") }} Консиліум із 10+ спеціалістів</span>
+        <span class="pill">{{ icon("moon") }} Хірургія — поки ви спите</span>
+      </div>
+    </div>
+    <div class="home-hero__visual">
+      <div class="home-hero__circle">
+        {{ img("prof-portrait", alt="Професор Ярослав Заблоцький", cls="home-hero__portrait", sizes="(max-width: 960px) 80vw, 520px", priority=True) }}
+      </div>
+      <div class="home-hero__since"><span><strong>1998</strong><span>з року</span></span></div>
+      <div class="home-hero__note">
+        {{ img("prof-round", alt="", sizes="52px") }}
+        <span><strong>Ярослав Заблоцький</strong><span>Д.м.н., професор. Особисто консультує кожного дорослого пацієнта</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUTER ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="grid grid-3 router">
+      <a class="router__card router__card--sun reveal" href="{{ url('child-center') }}">
+        <span class="router__media">{{ img("kids-room", alt="", sizes="(max-width: 680px) 100vw, 400px") }}</span>
+        <span class="router__body">
+          <span class="tag tag--kids">0–18 років</span>
+          <span class="router__title">Я з дитиною</span>
+          <span class="router__text">Окремий дитячий центр: профілактика, прикус, лікування уві сні.</span>
+          <span class="link-arrow">Центр дитячої стоматології {{ icon("arrow") }}</span>
+        </span>
+      </a>
+      <a class="router__card reveal" style="--d: .08s" href="{{ url('zablotskyy-system') }}">
+        <span class="router__media">{{ img("reception-kyiv", alt="", sizes="(max-width: 680px) 100vw, 400px") }}</span>
+        <span class="router__body">
+          <span class="tag tag--surgery">Складні випадки</span>
+          <span class="router__title">У мене складна проблема</span>
+          <span class="router__text">Імплантація, прикус, кілька проблем одразу — шлях до ідеального рішення.</span>
+          <span class="link-arrow">Система Заблоцького {{ icon("arrow") }}</span>
+        </span>
+      </a>
+      <a class="router__card reveal" style="--d: .16s" href="{{ url('for-everybody') }}">
+        <span class="router__media">{{ img("dco-kyiv", alt="", sizes="(max-width: 680px) 100vw, 400px") }}</span>
+        <span class="router__body">
+          <span class="tag tag--prevention">Для здорових</span>
+          <span class="router__title">Хочу, щоб проблем не було</span>
+          <span class="router__text">Професійна гігієна і скринінг у Dental Care Offices — тут зуби не лікують.</span>
+          <span class="link-arrow">Профілактика {{ icon("arrow") }}</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="section">
+  <div class="container">
+    <div class="split split--top" style="margin-bottom: clamp(40px, 5vw, 64px)">
+      <div class="reveal">
+        <p class="eyebrow">Філософія</p>
+        <h2 class="h2">Справжня стоматологія — це не <em>асортимент послуг</em> на вибір</h2>
+      </div>
+      <div class="reveal" style="--d: .1s">
+        <p class="lead">За 40 років роботи лікарем я сформував власну філософію. Ми спеціалізуємося на складних проблемах і пропонуємо ідеальні рішення: щоб їх знайти, треба оцінити не лише зуби, а й ясна, суглоби, м'язи та прикус.</p>
+        <p class="muted mt-m">— Ярослав Заблоцький, засновник</p>
+      </div>
+    </div>
+    <div class="manifesto reveal">
+      <div class="manifesto__item">
+        <div class="manifesto__kicker">Я ніколи не мріяв</div>
+        <h3>…мати найкращу клініку у світі. Але так сталося</h3>
+        <p>Я робив клініку за взірцем каталогів провідних виробників — KaVo та Siemens, думаючи, що за кордоном усі такі. Виявилося, каталоги показували мрію стоматологів світу.</p>
+      </div>
+      <div class="manifesto__item">
+        <div class="manifesto__kicker">Я ніколи не мріяв</div>
+        <h3>…мати найдорожче обладнання. Тепер це наш стандарт</h3>
+        <p>Найкраще й найдорожче обладнання, яке ми регулярно оновлюємо. Для нас найдорожче — це насамперед безпечне для вас.</p>
+      </div>
+      <div class="manifesto__item">
+        <div class="manifesto__kicker">Я ніколи не мріяв</div>
+        <h3>…про найвищий стандарт інфекційного контролю</h3>
+        <p>Установки промивають себе від крові та слини попереднього пацієнта, наконечники стерильні ззовні й усередині, а операційні — як для операцій на серці. Щоб ви нічим не заразилися.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Вирішуємо складні проблеми із зубами</p>
+        <h2 class="h2">Чим ми <em>можемо допомогти</em></h2>
+      </div>
+      <a class="btn btn--ghost" href="{{ url('services') }}">Усі послуги {{ icon("arrow") }}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for s in services[:6] %}{{ service_card(s, loop.index0) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ SYSTEM ============ -->
+<section class="section section--ink">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Система Заблоцького®</p>
+        <h2 class="h2">Шість кроків до <em>ідеального рішення</em></h2>
+      </div>
+      <p class="lead" style="max-width: 460px">Ми пропонуємо лише те, що вам потрібно, а не те, що вміємо. Тому спершу — повна діагностика і консиліум.</p>
+    </div>
+    <div class="steps">
+      {% for st in page_system.steps %}
+      <div class="step reveal" style="--d: {{ loop.index0 * 0.06 }}s">
+        <div class="step__dot">{{ icon(st.icon) }}</div>
+        <div>
+          <div class="step__title">{{ st.title }}</div>
+          <div class="step__text">{{ st.short }}</div>
+          {% if st.price %}<span class="step__price">{{ st.price }}</span>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="btn-row mt-xl">
+      {{ book_btn("Записатися до професора", "btn btn--primary btn--lg", kind="adult") }}
+      <a class="btn btn--ghost-light btn--lg" href="{{ url('zablotskyy-system') }}">Детальніше про кроки {{ icon("arrow") }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KIDS TEASER ============ -->
+<section class="section">
+  <div class="container">
+    <div class="kids-teaser reveal">
+      <div class="kids-teaser__body">
+        <span class="tag">Центр дитячої стоматології</span>
+        <h2 class="h2 mt-m">Щоб діти <em>усміхалися</em>, а не плакали</h2>
+        <p class="lead mt-m" style="color: var(--ink-2)">Унікальна система турботи про дітей від 0 до 18 років: лінійка стоматологічного здоров'я, нагадування для батьків, лікування уві сні і шанс для дітей з особливими потребами.</p>
+        <div class="btn-row mt-l">
+          <a class="btn btn--dark btn--lg" href="{{ url('child-center') }}">Дітям {{ icon("arrow") }}</a>
+          {{ book_btn("Записати дитину", "btn btn--light btn--lg", kind="child") }}
+        </div>
+      </div>
+      <div class="kids-teaser__media">
+        {{ img("kid-smile", alt="Усміхнений хлопчик у кріслі стоматолога", cls="photo", sizes="(max-width: 900px) 100vw, 620px") }}
+        <div class="kids-teaser__chars" aria-hidden="true">
+          <img src="{{ asset('img/char-bunny.webp') }}" alt="" loading="lazy" width="360" height="565">
+          <img src="{{ asset('img/char-fluffy.webp') }}" alt="" loading="lazy" width="360" height="275">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE DON'T DO ============ -->
+<section class="section section--ink">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Чесно</p>
+      <h2 class="h2">Маючи необмежені можливості, ми свідомо <em>цього не робимо</em></h2>
+    </div>
+    <div class="not-do">
+      <div class="not-do__item reveal">
+        <span class="not-do__x">{{ icon("x") }}</span>
+        <h3>Не відбілюємо зуби</h3>
+        <p>Бо вважаємо це шкідливим для здоров'я. Наші стоматологи та гігієністи такими маніпуляціями не займаються.</p>
+      </div>
+      <div class="not-do__item reveal" style="--d: .08s">
+        <span class="not-do__x">{{ icon("x") }}</span>
+        <h3>Не робимо «мостів» на здорових зубах</h3>
+        <p>Для цього здорові зуби треба обточувати — непоправна шкода заради відновлення зубів, яких немає. Замість цього — імплантати.</p>
+      </div>
+      <div class="not-do__item reveal" style="--d: .16s">
+        <span class="not-do__x">{{ icon("x") }}</span>
+        <h3>Не пропонуємо знімних протезів</h3>
+        <p>На нашу думку, вони принижують гідність сучасної людини. Навіть за повної відсутності зубів і незалежно від віку — незнімні зуби на імплантатах.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Справжній медичний заклад</p>
+        <h2 class="h2">Безпека, яку <em>можна побачити</em></h2>
+      </div>
+      <p class="lead" style="max-width: 480px">Прийдіть і подивіться: за вашим бажанням вам покажуть операційні, стерилізаційні та кабінети — у будь-який час.</p>
+    </div>
+    <div class="safety">
+      <div class="safety__item reveal"><div class="safety__value">100 000 €+</div><p>вкладено в один кабінет стерилізації. Обладнання від восьми найкращих виробників світу.</p></div>
+      <div class="safety__item reveal" style="--d: .06s"><div class="safety__value">70 000 €</div><p>коштує кожна установка KaVo Estetica E-80. Інструменти підсвічуються, трубопроводи промиваються.</p></div>
+      <div class="safety__item reveal" style="--d: .12s"><div class="safety__value"><span data-count="28">28</span> кабінетів</div><p>у медичних центрах Києва та Львова — з операційними для імплантації.</p></div>
+      <div class="safety__item reveal" style="--d: .18s"><div class="safety__value">2 фахівці</div><p>анестезіолог і анестезист стежать за пульсом, тиском і киснем, поки ви спите.</p></div>
+    </div>
+    <div class="gallery mt-l">
+      <figure class="frame reveal">{{ img("lounge-kyiv", alt="Зона очікування в Києві", sizes="(max-width: 760px) 100vw, 700px") }}<figcaption class="frame__caption">Зона очікування · Київ</figcaption></figure>
+      <figure class="frame reveal" style="--d: .06s">{{ img("sterilization", alt="Кабінет стерилізації", sizes="(max-width: 760px) 50vw, 500px") }}<figcaption class="frame__caption">Стерилізаційна</figcaption></figure>
+      <figure class="frame reveal">{{ img("hall-lviv", alt="Хол клініки у Львові", sizes="(max-width: 760px) 50vw, 500px") }}<figcaption class="frame__caption">Хол · Львів</figcaption></figure>
+      <figure class="frame reveal" style="--d: .06s">{{ img("reception-lviv", alt="Рецепція у Львові", sizes="(max-width: 760px) 50vw, 700px") }}<figcaption class="frame__caption">Рецепція · Львів</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DENTAL CARE OFFICE ============ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="dco reveal">
+      <div class="dco__media">{{ img("hygiene-visit", alt="Гігієністка проводить професійну гігієну", sizes="(max-width: 900px) 100vw, 620px") }}</div>
+      <div class="dco__body">
+        <span class="tag tag--prevention">Dental Care Office by Zablotskyy</span>
+        <h2 class="h2 mt-m">Місця, де зуби <em>не лікують</em> — за ними доглядають</h2>
+        <p class="lead mt-m">Якщо чистити зуби двічі на день і приходити на профілактику 2–4 рази на рік, зуби будуть здоровими — і не доведеться витрачати гроші на лікування.</p>
+        <ul class="checklist mt-l">
+          <li>Скринінг зубів і ясен, панорамні знімки</li>
+          <li>Професійна гігієна від стоматолога-гігієніста</li>
+          <li>Профілактика карієсу в дітей</li>
+          <li>Підбір засобів для домашнього догляду</li>
+        </ul>
+        <div class="btn-row mt-l">
+          <a class="btn btn--dark" href="{{ url('for-everybody') }}">Про профілактику {{ icon("arrow") }}</a>
+          <a class="btn btn--ghost" href="https://formula.zablotskyy.ua/" target="_blank" rel="noopener">Формула Заблоцького {{ icon("arrow-up") }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESS ============ -->
+<section class="section section--tight" id="press">
+  <div class="container">
+    <p class="eyebrow" style="justify-content: center; display: flex">Медіа про нас</p>
+    <div class="press mt-m" aria-label="Медіа про нас">
+      {% for _ in range(2) %}
+      <div class="press__track"{% if loop.index == 2 %} aria-hidden="true"{% endif %}>
+        {% for p in site.press %}
+          {% if p.url %}<a class="press__item" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}<span class="press__item">{{ p.name }}</span>{% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATIONS ============ -->
+<section class="section section--white" id="locations">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Адреси</p>
+        <h2 class="h2">Два медичні центри і <em>три офіси догляду</em></h2>
+      </div>
+      <div class="tabs__list" style="margin: 0" role="group" aria-label="Місто">
+        {% for id, c in cities.items() %}<button class="tabs__tab" type="button" data-city-tab="{{ id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ c.name }}</button>{% endfor %}
+      </div>
+    </div>
+    {% for id, c in cities.items() %}
+    {% set n = locations|selectattr("city", "equalto", id)|list|length %}
+    <div class="grid grid-{{ n if n < 3 else 3 }}" data-city-filter="{{ id }}" {% if not loop.first %}hidden{% endif %}>
+      {% for l in locations if l.city == id %}{{ loc_card(l) }}{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{{ cta_band() }}
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, breadcrumbs, book_btn, cta_band with context %}
+{% block og_image %}{{ og("facade-lviv") }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    {{ breadcrumbs([("Про клініку", "about"), ("Історія", none)]) }}
+    <div class="page-hero__grid mt-l">
+      <div>
+        <p class="eyebrow">Історія · 1995 — сьогодні</p>
+        <h1 class="h1">Як стати лідером у галузі й <em>залишатися ним</em></h1>
+        <p class="lead hero__lead">{{ page.lead }}</p>
+        <div class="btn-row hero__cta">
+          <a class="btn btn--primary btn--lg" href="#timeline">Хронологія {{ icon("arrow") }}</a>
+          <a class="btn btn--ghost btn--lg" href="{{ site.files.book_prof }}" target="_blank" rel="noopener">{{ icon("book") }} Книжка професора</a>
+        </div>
+      </div>
+      <div class="page-hero__media">
+        {{ img("facade-lviv", alt="Фасад клініки у Львові", sizes="(max-width: 960px) 100vw, 600px", priority=True) }}
+        <div class="page-hero__badge">
+          {{ img("prof-round", alt="", sizes="52px", cls="badge-avatar") }}
+          <span><strong>Розповідь засновника</strong><span>Професор Ярослав Заблоцький</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" id="timeline">
+  <div class="container">
+    <div class="split split--top history-split">
+      <div class="history-split__aside">
+        <p class="eyebrow">Хронологія</p>
+        <h2 class="h2">Від двох позичених <em>квартир</em> до мережі</h2>
+        <div class="awards mt-l">
+          <figure class="award">{{ img("award-ada", alt="Відзнака Американської асоціації стоматологів, 2008", sizes="200px") }}<figcaption>Відзнака ADA, 2008</figcaption></figure>
+          <figure class="award">{{ img("award-kavo", alt="Сертифікат KaVo", sizes="200px") }}<figcaption>«Перша взірцева клініка KaVo»</figcaption></figure>
+        </div>
+      </div>
+      <ol class="timeline">
+        {% for t in page.timeline %}
+        <li class="timeline__item reveal">
+          <div class="timeline__year">{{ t.year }}</div>
+          <div class="timeline__dot"></div>
+          <div class="timeline__body"><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% set q = page.quotes %}
+<section class="section">
+  <div class="container article-layout">
+    <aside class="toc" aria-label="Розділи історії">
+      <p class="toc__title">Розділи</p>
+      <ol data-toc>{% for s in page.sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ol>
+    </aside>
+    <div class="article-main">
+      {% for s in page.sections %}
+      <section class="article-section" id="{{ s.id }}">
+        <h2>{{ s.title }}</h2>
+        <div class="prose">
+          {% for b in s.blocks %}{% if b.type == "p" %}<p>{{ b.html }}</p>{% else %}<ul class="checklist">{% for i in b["items"] %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}{% endfor %}
+        </div>
+        {% if q[loop.index0] is defined and loop.index0 < q|length %}<blockquote class="quote quote--sm mt-l">{{ q[loop.index0] }}</blockquote>{% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="grid grid-2">
+      <div class="resource reveal">
+        <div class="resource__cover">{{ img("book-prof", alt="Обкладинка книжки професора Заблоцького", sizes="160px") }}</div>
+        <div>
+          <h3 class="h3">Книжка професора Заблоцького</h3>
+          <p class="muted mt-s">Повна історія створення клініки та філософія сервісу — від першої особи.</p>
+          <a class="btn btn--dark btn--sm mt-m" href="{{ site.files.book_prof }}" target="_blank" rel="noopener">{{ icon("download") }} Завантажити PDF</a>
+        </div>
+      </div>
+      <div class="resource reveal" style="--d: .08s">
+        <div class="resource__cover resource__cover--icon">{{ icon("presentation") }}</div>
+        <div>
+          <h3 class="h3">Медіа про нас</h3>
+          <p class="muted mt-s">Forbes, TEDx Kyiv, НВ Бізнес, LIGA.net та інші — про бізнес і стандарти клініки.</p>
+          <a class="btn btn--ghost btn--sm mt-m" href="{{ url('') }}#press">Дивитися {{ icon("arrow") }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ cta_band() }}
+{% endblock %}

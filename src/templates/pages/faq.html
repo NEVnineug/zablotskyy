@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, breadcrumbs, book_btn, call_btn, faq_list, cta_band with context %}
+{% block content %}
+<section class="page-hero" style="padding-bottom: clamp(32px, 4vw, 48px)">
+  <div class="container container--narrow">
+    {{ breadcrumbs([("Питання та відповіді", none)]) }}
+    <p class="eyebrow mt-l">Питання та відповіді</p>
+    <h1 class="h1">Відповідає <em>професор Заблоцький</em></h1>
+    <p class="lead hero__lead">Зібрали найчастіші питання пацієнтів — про запис і консультацію, ціни, безпеку, наркоз і лікування дітей.</p>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top: 0">
+  <div class="container container--narrow" data-faq>
+    <label class="search">
+      {{ icon("search") }}
+      <span class="sr-only">Пошук по питаннях</span>
+      <input class="input" type="search" placeholder="Наприклад: наркоз, імплант, знижка…" data-faq-search autocomplete="off">
+    </label>
+    <div class="chips mt-m" role="group" aria-label="Категорії">
+      <button type="button" class="chip" data-faq-cat="all" aria-pressed="true">Усі <span class="chip__count">{{ faq|length }}</span></button>
+      {% for id, title in site.faq_categories.items() %}
+      <button type="button" class="chip" data-faq-cat="{{ id }}" aria-pressed="false">{{ title }} <span class="chip__count">{{ faq|selectattr("cat", "equalto", id)|list|length }}</span></button>
+      {% endfor %}
+    </div>
+    <div class="mt-l">{{ faq_list(faq) }}</div>
+    <div class="empty-state" data-faq-empty hidden>
+      <p class="h4">Нічого не знайшли</p>
+      <p class="mt-s">Спробуйте інше слово або просто запитайте нас — адміністратор відповість.</p>
+      <div class="btn-row mt-m" style="justify-content: center">{{ call_btn("btn btn--dark") }}</div>
+    </div>
+  </div>
+</section>
+
+{{ cta_band(title="Не знайшли відповіді?", text="Подзвоніть нам або запишіться на консультацію — лікар відповість на всі питання щодо вашої ситуації.") }}
+{% endblock %}

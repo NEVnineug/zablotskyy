@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, breadcrumbs, book_btn, call_btn, cta_band with context %}
+{% block og_image %}{{ og("reception-kyiv") }}{% endblock %}
+{% block content %}
+{% set pics = ["prof-portrait", "cabinet-kavo", "sterilization", "surgery-room-2", "corridor-kyiv", "lounge-lviv", "hygiene-visit", "smile-senior"] %}
+{% set alts = ["Професор Ярослав Заблоцький", "Установка KaVo в кабінеті", "Кабінет стерилізації", "Операційна", "Коридор клініки в Києві", "Зона відпочинку у Львові", "Професійна гігієна", "Усміхнена пацієнтка"] %}
+<section class="page-hero">
+  <div class="container">
+    {{ breadcrumbs([("Про клініку", none)]) }}
+    <div class="page-hero__grid mt-l">
+      <div>
+        <p class="eyebrow">Про клініку · з 1998 року</p>
+        <h1 class="h1">Бренд, який ми <em>створювали 25 років</em></h1>
+        <p class="lead hero__lead">{{ page.lead }}</p>
+        <div class="btn-row hero__cta">
+          {{ book_btn("Записатися на консультацію", "btn btn--primary btn--lg") }}
+          <a class="btn btn--ghost btn--lg" href="{{ url('history') }}">Наша історія {{ icon("arrow") }}</a>
+        </div>
+      </div>
+      <div class="page-hero__media">
+        {{ img("reception-kyiv", alt="Рецепція Клініки Заблоцького в Києві", sizes="(max-width: 960px) 100vw, 600px", priority=True) }}
+        <div class="page-hero__badge">
+          <span class="mega__icon">{{ icon("award") }}</span>
+          <span><strong>«Перша взірцева клініка KaVo»</strong><span>Звання, отримане у 1998 році</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top: 0">
+  <div class="container">
+    <div class="stats">
+      {% for f in [page.facts[0], page.facts[2], page.facts[3], page.facts[10]] %}
+      <div class="stat reveal" style="--d: {{ loop.index0 * 0.06 }}s"><div class="stat__value">{{ f.value }}</div><div class="stat__label">{{ f.label }}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div><p class="eyebrow">Чому нам довіряють</p><h2 class="h2">П'ять причин <em>обрати нас</em></h2></div>
+      <p class="lead" style="max-width: 440px; color: rgba(255,255,255,.75)">Немає більшої гарантії, ніж гарантія прізвища.</p>
+    </div>
+    <div class="reasons reasons--dark">
+      {% for r in reasons %}
+      <div class="reason reveal"><div class="reason__num">{{ "%02d"|format(loop.index) }}</div><div class="reason__title">{{ r.title }}</div><p class="reason__text">{{ r.text }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Як ми працюємо</p><h2 class="h2">Робити все так, <em>як має бути</em></h2></div>
+    <div class="story">
+      {% for s in page.sections %}
+      <article class="story__row reveal{% if loop.index is even %} story__row--flip{% endif %}" id="{{ s.id }}">
+        <div class="story__media frame">{{ img(pics[loop.index0 % pics|length], alt=alts[loop.index0 % alts|length], sizes="(max-width: 900px) 100vw, 560px") }}</div>
+        <div class="story__body">
+          <span class="story__num">{{ "%02d"|format(loop.index) }}</span>
+          <h3 class="h2" style="font-size: clamp(26px, 2.8vw, 38px)">{{ s.title }}</h3>
+          <div class="prose mt-m">
+            {% for b in s.blocks %}{% if b.type == "p" %}<p>{{ b.html }}</p>{% else %}<ul class="checklist">{% for i in b["items"] %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}{% endfor %}
+          </div>
+          {% if loop.index == 7 %}<a class="link-arrow link-arrow--red mt-m" href="{{ url('for-everybody') }}">Про профілактику {{ icon("arrow") }}</a>{% endif %}
+          {% if loop.index == 5 %}<a class="link-arrow link-arrow--red mt-m" href="{{ url('zablotskyy-system') }}">Система Заблоцького {{ icon("arrow") }}</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Цифри безпеки</p><h2 class="h2">Чого коштує <em>чистота</em></h2></div>
+    <div class="fact-row fact-row--sm" style="--cols: 4">
+      {% for f in [page.facts[4], page.facts[5], page.facts[6], page.facts[7]] %}
+      <div class="fact reveal" style="--d: {{ loop.index0 * 0.06 }}s"><div class="fact__value">{{ f.value }}</div><div class="fact__label">{{ f.label }}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Принципи</p><h2 class="h2">У що ми <em>віримо</em></h2></div>
+    <ol class="principles">
+      {% for p in page.principles %}<li class="principle reveal" style="--d: {{ (loop.index0 % 4) * 0.05 }}s"><span>{{ "%02d"|format(loop.index) }}</span>{{ p }}</li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="grid grid-2">
+      <a class="promo-card reveal" href="{{ url('history') }}">
+        <span class="promo-card__media">{{ img("facade-lviv", alt="", sizes="(max-width: 760px) 100vw, 600px") }}</span>
+        <span class="promo-card__body"><span class="eyebrow">Історія</span><span class="promo-card__title">Як стати лідером і залишатися ним 25 років</span><span class="link-arrow">Читати історію {{ icon("arrow") }}</span></span>
+      </a>
+      <a class="promo-card reveal" style="--d: .08s" href="{{ url('franchise') }}">
+        <span class="promo-card__media">{{ img("clinic-sofia", alt="", sizes="(max-width: 760px) 100vw, 600px") }}</span>
+        <span class="promo-card__body"><span class="eyebrow">Партнерство</span><span class="promo-card__title">Франчайзинг і консалтинг для вашої клініки</span><span class="link-arrow">Детальніше {{ icon("arrow") }}</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{{ cta_band() }}
+{% endblock %}

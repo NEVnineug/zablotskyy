@@ -1,0 +1,49 @@
+{% from "partials/macros.html" import icon, logo_mark, book_btn, call_btn with context %}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  {% if base_href %}<base href="{{ base_href }}">{% endif %}
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ page.title }}</title>
+  {% if page.meta %}<meta name="description" content="{{ page.meta }}">{% endif %}
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="theme-color" content="#e30613">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ page.title }}">
+  {% if page.meta %}<meta property="og:description" content="{{ page.meta }}">{% endif %}
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ site.domain }}/assets/img/{% block og_image %}reception-kyiv-1600{% endblock %}.webp">
+  <link rel="icon" href="{{ asset('img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="preload" href="{{ asset('fonts/manrope-cyrillic-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ asset('fonts/playfair-display-cyrillic-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+  <script>document.documentElement.classList.add('js')</script>
+  {% include "partials/schema.html" %}
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% include "partials/icons.html" %}
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  {% include "partials/header.html" %}
+
+  <main id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/booking.html" %}
+
+  <div class="action-bar" data-action-bar>
+    {{ call_btn("btn btn--ghost-light", "Дзвінок") }}
+    {{ book_btn("Записатися", "btn btn--primary") }}
+  </div>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="{{ asset('js/main.js') }}" defer></script>
+</body>
+</html>

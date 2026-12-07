@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, book_btn with context %}
+{% block content %}
+<section class="section nf">
+  <div class="container container--narrow">
+    <div class="nf__code">404</div>
+    <h1 class="h2 mt-m">Такої сторінки немає</h1>
+    <p class="lead mt-m">Можливо, її перенесли під час оновлення сайту. Спробуйте почати з головної або оберіть потрібний розділ.</p>
+    <div class="btn-row mt-l" style="justify-content: center">
+      <a class="btn btn--primary btn--lg" href="{{ url('') }}">На головну</a>
+      <a class="btn btn--ghost btn--lg" href="{{ url('services') }}">Послуги {{ icon("arrow") }}</a>
+      <a class="btn btn--ghost btn--lg" href="{{ url('child-center') }}">Дітям {{ icon("arrow") }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

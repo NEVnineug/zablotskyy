@@ -1,0 +1,112 @@
+{% from "partials/macros.html" import icon with context %}
+<div class="modal" id="booking" data-modal aria-hidden="true">
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <aside class="modal__aside">
+      <p class="eyebrow eyebrow--light">Запис</p>
+      <h2>Почнімо з консультації</h2>
+      <p>Лікар з'ясує причину проблеми та пояснить, що, як і коли варто робити. Адміністратор передзвонить, щоб підібрати зручний час.</p>
+      <div class="modal__facts">
+        <div class="modal__fact">{{ icon("euro") }}<span><strong>{{ site.consult_price }} €</strong> — вартість консультації</span></div>
+        <div class="modal__fact">{{ icon("clock") }}<span><strong>{{ site.consult_duration }}</strong> — тривалість</span></div>
+        <div class="modal__fact">{{ icon("bell") }}<span>Нагадаємо про візит заздалегідь</span></div>
+      </div>
+      <img class="mascot" src="{{ asset('img/mascot.webp') }}" alt="" loading="lazy" width="520" height="793">
+    </aside>
+
+    <div class="modal__main">
+      <button class="icon-btn modal__close" type="button" aria-label="Закрити" data-modal-close>{{ icon("x") }}</button>
+      <div class="modal__progress" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <form data-booking-form novalidate>
+        <!-- Step 1: who -->
+        <fieldset class="form-step" data-step="1">
+          <legend class="modal__step-title" id="booking-title">Для кого запис?</legend>
+          <p class="modal__step-sub">Крок 1 з 3 — так ми одразу направимо вас до потрібного спеціаліста.</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="patient" value="child" required><span>{{ icon("child") }}<span>Для дитини<small>від 0 до 18 років</small></span></span></label>
+            <label class="choice"><input type="radio" name="patient" value="adult"><span>{{ icon("users") }}<span>Для дорослого<small>консультація професора</small></span></span></label>
+          </div>
+          <div class="field mt-m" data-child-age hidden>
+            <label for="b-age">Вік дитини</label>
+            <select class="select" id="b-age" name="child_age">
+              <option value="">— Оберіть —</option>
+              <option>До 1 року</option>
+              {% for a in range(1, 19) %}<option>{{ a }} {{ 'рік' if a == 1 else ('роки' if a in (2, 3, 4) else 'років') }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field mt-m">
+            <span class="label" id="b-topic-label">Що турбує?</span>
+            <select class="select" name="topic" aria-labelledby="b-topic-label" data-topic>
+              <option value="">Не знаю / потрібна консультація</option>
+              <option value="pain">Болить зуб — терміново</option>
+              <option value="child-center">Огляд дитини / профілактика</option>
+              {% for s in services %}<option value="{{ s.slug }}">{{ s.title }}</option>{% endfor %}
+              <option value="for-everybody">Професійна гігієна</option>
+            </select>
+          </div>
+          <div class="modal__nav">
+            <span></span>
+            <button type="button" class="btn btn--dark" data-next>Далі {{ icon("arrow") }}</button>
+          </div>
+        </fieldset>
+
+        <!-- Step 2: where -->
+        <fieldset class="form-step" data-step="2" hidden>
+          <legend class="modal__step-title">Де вам зручніше?</legend>
+          <p class="modal__step-sub">Крок 2 з 3 — дитячий прийом є в обох медичних центрах.</p>
+          <div class="choice-grid">
+            {% for l in locations if l.kind == "clinic" %}
+            <label class="choice"><input type="radio" name="location" value="{{ l.id }}" data-city-value="{{ l.city }}" required><span>{{ icon("pin") }}<span>{{ cities[l.city].name }}<small>{{ l.address }}</small></span></span></label>
+            {% endfor %}
+          </div>
+          <div class="field mt-m">
+            <label for="b-date">Бажана дата (необов'язково)</label>
+            <input class="input" type="date" id="b-date" name="date">
+          </div>
+          <div class="modal__nav">
+            <button type="button" class="btn btn--ghost" data-prev>{{ icon("arrow-left") }} Назад</button>
+            <button type="button" class="btn btn--dark" data-next>Далі {{ icon("arrow") }}</button>
+          </div>
+        </fieldset>
+
+        <!-- Step 3: contacts -->
+        <fieldset class="form-step" data-step="3" hidden>
+          <legend class="modal__step-title">Як з вами зв'язатися?</legend>
+          <p class="modal__step-sub">Крок 3 з 3 — адміністратор передзвонить і підтвердить час.</p>
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="b-name">Ваше ім'я</label>
+              <input class="input" id="b-name" name="name" autocomplete="name" required>
+              <span class="field__error" hidden>Як до вас звертатися?</span>
+            </div>
+            <div class="field">
+              <label for="b-phone">Телефон</label>
+              <input class="input" id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+38 0__ ___ __ __" required data-phone-input>
+              <span class="field__error" hidden>Вкажіть номер у форматі +38 0XX XXX XX XX</span>
+            </div>
+          </div>
+          <div class="field mt-m">
+            <label for="b-note">Коментар (необов'язково)</label>
+            <textarea class="textarea" id="b-note" name="note" placeholder="Наприклад: зручно після 16:00, дитина боїться стоматолога…"></textarea>
+          </div>
+          <label class="consent mt-m"><input type="checkbox" name="consent" required checked> <span>Погоджуюся на обробку персональних даних для запису на консультацію.</span></label>
+          <div class="modal__nav">
+            <button type="button" class="btn btn--ghost" data-prev>{{ icon("arrow-left") }} Назад</button>
+            <button type="submit" class="btn btn--primary">{{ icon("check") }} Записатися</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="success" data-booking-success hidden>
+        <div class="success__icon">{{ icon("check") }}</div>
+        <h3 class="h3">Дякуємо! Заявку прийнято</h3>
+        <p class="muted mt-s">Адміністратор зателефонує вам найближчим часом, щоб підтвердити дату й час. Якщо болить зуб — краще подзвоніть нам зараз.</p>
+        <div class="btn-row mt-l" style="justify-content: center">
+          <a class="btn btn--ghost" href="tel:{{ cities.kyiv.phone }}" data-city-phone>{{ icon("phone") }} <span data-city-phone-label>{{ cities.kyiv.phone|phone }}</span></a>
+          <button type="button" class="btn btn--dark" data-modal-close>Готово</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

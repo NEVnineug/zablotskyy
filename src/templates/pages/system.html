@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, breadcrumbs, book_btn, call_btn, faq_list, cta_band with context %}
+{% block og_image %}{{ og("prof-portrait") }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    {{ breadcrumbs([("Система Заблоцького", none)]) }}
+    <div class="page-hero__grid mt-l">
+      <div>
+        <p class="eyebrow">Система Заблоцького®</p>
+        <h1 class="h1">Шлях до <em>ідеального рішення</em> вашої проблеми</h1>
+        <p class="lead hero__lead">Ми спеціалізуємося на складних проблемах. Щоб знайти ідеальне рішення, мало подивитися на зуби — треба оцінити ясна, суглоби, м'язи та прикус. Тому ми пропонуємо лише те, що вам потрібно, а не те, що вміємо.</p>
+        <div class="btn-row hero__cta">
+          {{ book_btn("Записатися до професора", "btn btn--primary btn--lg", kind="adult", service="zablotskyy-system") }}
+          <a class="btn btn--ghost btn--lg" href="#steps">Шість кроків {{ icon("arrow") }}</a>
+        </div>
+        <div class="hero__meta">
+          <span class="pill">{{ icon("clock") }} Приблизно місяць</span>
+          <span class="pill">{{ icon("users") }} 10+ спеціалістів у консиліумі</span>
+        </div>
+      </div>
+      <div class="page-hero__media">
+        {{ img("prof-portrait", alt="Професор Ярослав Заблоцький", sizes="(max-width: 960px) 100vw, 600px", priority=True) }}
+        <div class="page-hero__badge">
+          {{ img("prof-round", alt="", sizes="52px", cls="badge-avatar") }}
+          <span><strong>Ярослав Заблоцький</strong><span>Усіх дорослих пацієнтів у Києві та Львові консультує особисто</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink">
+  <div class="container">
+    <div class="split split--top">
+      <div class="reveal">
+        <p class="eyebrow">Чому так</p>
+        <h2 class="h2">Справжня стоматологія — це не <em>асортимент послуг</em></h2>
+      </div>
+      <div class="reveal" style="--d: .1s">
+        <p class="lead" style="color: rgba(255,255,255,.82)">Неправильне лікування, обране з «меню» послуг, часто створює нові проблеми: пломба, що випадає через прикус; брекети, які були не потрібні; вініри на стертих зубах. Система Заблоцького позбавляє лікаря спокуси пропонувати те, що він просто вміє.</p>
+        <ul class="crosslist mt-l" style="color: rgba(255,255,255,.82)">
+          <li>Ми ніколи не запропонуємо брекетів, якщо вони вам не потрібні</li>
+          <li>Не ставимо пломбу, не з'ясувавши, чому зламався зуб</li>
+          <li>Не починаємо лікування без консиліуму та вашої згоди</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="steps">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Шість кроків</p>
+      <h2 class="h2">Як ми знаходимо <em>рішення</em></h2>
+    </div>
+    <div class="sys-steps">
+      {% for st in page.steps %}
+      <article class="sys-step reveal" id="step-{{ loop.index }}">
+        <div class="sys-step__aside">
+          <span class="sys-step__num">{{ "%02d"|format(loop.index) }}</span>
+          <span class="sys-step__icon">{{ icon(st.icon) }}</span>
+        </div>
+        <div class="sys-step__body">
+          <div class="sys-step__head">
+            <h3 class="h3">{{ st.title }}</h3>
+            {% if st.price %}<span class="price-chip price-chip--dark"><strong>{{ st.price }}</strong></span>{% else %}<span class="price-chip">Входить у систему</span>{% endif %}
+          </div>
+          <p class="sys-step__short">{{ st.short }}</p>
+          {% for t in st.text %}<p>{{ t }}</p>{% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="split split--top">
+      <div class="reveal">
+        <p class="eyebrow">Вартість</p>
+        <h2 class="h2">Ціни на <em>діагностику</em></h2>
+        <p class="lead mt-m">Діагностика — найважливіший етап. Від неї залежить, чи буде лікування правильним, скільки воно триватиме і скільки коштуватиме.</p>
+        <div class="card card--cream mt-l">
+          <h3 class="h4">Проста проблема?</h3>
+          <p class="mt-s">Якщо вам потрібна лише пломба чи видалення зуба — достатньо консультації стоматолога за {{ site.consult_price }} € на найближчій локації.</p>
+        </div>
+      </div>
+      <div class="reveal" style="--d: .1s">
+        <div class="price-list">
+          {% for p in page.prices %}
+          <div class="price-row"><div><div class="price-row__name">{{ p.name }}</div><div class="price-row__note">{{ p.note }}</div></div><div class="price-row__value">{{ p.value }} €</div></div>
+          {% endfor %}
+        </div>
+        <p class="muted small mt-m">Оплата — у гривнях за курсом. Ціни на лікування визначаються після презентації плану.</p>
+        <div class="btn-row mt-l">
+          {{ book_btn("Записатися на КТ і консультацію", "btn btn--primary", kind="adult", service="zablotskyy-system") }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container--narrow">
+    <blockquote class="quote reveal">Вам не потрібен сліпий лікар! Коли про вас є стовідсоткова інформація, я можу вийти до вас «з рукою на серці» і сказати: «Вам це потрібно».</blockquote>
+    <p class="muted mt-m">— Ярослав Заблоцький</p>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container container--narrow">
+    <div class="section-head"><p class="eyebrow">Питання</p><h2 class="h2">Про консультацію</h2></div>
+    {{ faq_list(faq_visit) }}
+  </div>
+</section>
+
+{{ cta_band(title="Почніть із комп'ютерної томографії", text="Зробіть КТ напередодні консультації професора — так він зможе заздалегідь проаналізувати знімок і консультація буде максимально корисною.", kind="adult") }}
+{% endblock %}

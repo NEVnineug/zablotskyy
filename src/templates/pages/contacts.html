@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, breadcrumbs, book_btn, call_btn, loc_card, cta_band with context %}
+{% block content %}
+<section class="page-hero" style="padding-bottom: clamp(32px, 4vw, 56px)">
+  <div class="container">
+    {{ breadcrumbs([("Контакти", none)]) }}
+    <div class="section-head section-head--row mt-l" style="margin-bottom: 0">
+      <div>
+        <p class="eyebrow">Контакти</p>
+        <h1 class="h1">Київ і Львів — <em>поруч із вами</em></h1>
+      </div>
+      <div class="contact-quick">
+        {% for id, c in cities.items() %}
+        <a class="contact-quick__item" href="tel:{{ c.phone|tel }}"><span class="muted small">{{ c.name }}</span><strong>{{ c.phone|phone }}</strong></a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top: 0">
+  <div class="container">
+    <div class="legend">
+      <span><span class="tag tag--surgery">Медичний центр</span> лікування, хірургія, наркоз, дитячий центр</span>
+      <span><span class="tag tag--prevention">Dental Care Office</span> профілактика і гігієна — тут зуби не лікують</span>
+    </div>
+    {% for id, c in cities.items() %}
+    <div class="city-block" id="{{ id }}">
+      <div class="city-block__head">
+        <h2 class="h2">{{ c.name }}</h2>
+        <a class="link-arrow link-arrow--red" href="tel:{{ c.phone|tel }}">{{ icon("phone") }} {{ c.phone|phone }}</a>
+      </div>
+      {% set main = (locations|selectattr("city", "equalto", id)|selectattr("kind", "equalto", "clinic")|list)[0] %}
+      <div class="split split--top contact-main">
+        <div>{{ loc_card(main) }}</div>
+        <div class="map-embed">
+          <a class="map-embed__fallback" href="{{ main.map }}" target="_blank" rel="noopener">{{ icon("pin") }}<span>Відкрити на карті</span></a>
+          {% if main.map_embed %}<iframe src="{{ main.map_embed }}" title="Карта: {{ main.name }}, {{ main.address }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>{% endif %}
+        </div>
+      </div>
+      <div class="grid grid-2 mt-l">
+        {% for l in locations if l.city == id and l.kind != "clinic" %}{{ loc_card(l) }}{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="grid grid-3">
+      <div class="card reveal"><div class="card__icon">{{ icon("clock") }}</div><h3 class="h4">Режим роботи</h3><p class="mt-s">Графік роботи кожної локації уточнюйте в адміністратора — ми працюємо в одну зміну, щоб приділити увагу кожному пацієнту.</p></div>
+      <div class="card reveal" style="--d: .06s"><div class="card__icon">{{ icon("bell") }}</div><h3 class="h4">Біль? Дзвоніть одразу</h3><p class="mt-s">Якщо болить зуб — подзвоніть негайно, і ми зробимо все можливе, щоб допомогти якнайшвидше.</p></div>
+      <div class="card reveal" style="--d: .12s"><div class="card__icon">{{ icon("chat") }}</div><h3 class="h4">Соцмережі</h3>
+        <p class="mt-s">Новини, поради та історії пацієнтів.</p>
+        <div class="social mt-m">
+          <a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{{ icon("instagram") }}</a>
+          <a href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{{ icon("facebook") }}</a>
+          <a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{{ icon("youtube") }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ cta_band(title="Запишіться онлайн", text="Оберіть місто, локацію і зручну дату — адміністратор зателефонує для підтвердження.") }}
+{% endblock %}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zablotskyy.ua/sitemap.xml
