@@ -18,8 +18,7 @@
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:image" content="{{ site.domain }}/assets/img/{% block og_image %}reception-kyiv-1600{% endblock %}.webp">
   <link rel="icon" href="{{ asset('img/favicon.svg') }}" type="image/svg+xml">
-  <link rel="preload" href="{{ asset('fonts/manrope-cyrillic-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ asset('fonts/playfair-display-cyrillic-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ asset('fonts/onest-cyrillic-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ asset('css/main.css') }}">
   <script>document.documentElement.classList.add('js')</script>
   {% include "partials/schema.html" %}
@@ -39,7 +38,7 @@
   {% include "partials/booking.html" %}
 
   <div class="action-bar" data-action-bar>
-    {{ call_btn("btn btn--ghost-light", "Дзвінок") }}
+    {{ call_btn("btn btn--ghost", "Дзвінок") }}
     {{ book_btn("Записатися", "btn btn--primary") }}
   </div>
   <div class="toast" role="status" aria-live="polite" data-toast></div>

@@ -38,13 +38,13 @@
   </div>
 </section>
 
-<section class="section section--ink">
+<section class="section section--tint">
   <div class="container">
     <div class="section-head section-head--row">
       <div><p class="eyebrow">Чому нам довіряють</p><h2 class="h2">П'ять причин <em>обрати нас</em></h2></div>
-      <p class="lead" style="max-width: 440px; color: rgba(255,255,255,.75)">Немає більшої гарантії, ніж гарантія прізвища.</p>
+      <p class="lead" style="max-width: 440px">Немає більшої гарантії, ніж гарантія прізвища.</p>
     </div>
-    <div class="reasons reasons--dark">
+    <div class="reasons">
       {% for r in reasons %}
       <div class="reason reveal"><div class="reason__num">{{ "%02d"|format(loop.index) }}</div><div class="reason__title">{{ r.title }}</div><p class="reason__text">{{ r.text }}</p></div>
       {% endfor %}

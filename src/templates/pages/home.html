@@ -117,7 +117,7 @@
 </section>
 
 <!-- ============ SYSTEM ============ -->
-<section class="section section--ink">
+<section class="section section--tint">
   <div class="container">
     <div class="section-head section-head--row">
       <div>
@@ -140,7 +140,7 @@
     </div>
     <div class="btn-row mt-xl">
       {{ book_btn("Записатися до професора", "btn btn--primary btn--lg", kind="adult") }}
-      <a class="btn btn--ghost-light btn--lg" href="{{ url('zablotskyy-system') }}">Детальніше про кроки {{ icon("arrow") }}</a>
+      <a class="btn btn--ghost btn--lg" href="{{ url('zablotskyy-system') }}">Детальніше про кроки {{ icon("arrow") }}</a>
     </div>
   </div>
 </section>
@@ -170,7 +170,7 @@
 </section>
 
 <!-- ============ WHAT WE DON'T DO ============ -->
-<section class="section section--ink">
+<section class="section section--tint">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Чесно</p>
@@ -248,7 +248,7 @@
 <!-- ============ PRESS ============ -->
 <section class="section section--tight" id="press">
   <div class="container">
-    <p class="eyebrow" style="justify-content: center; display: flex">Медіа про нас</p>
+    <div class="center"><p class="eyebrow">Медіа про нас</p></div>
     <div class="press mt-m" aria-label="Медіа про нас">
       {% for _ in range(2) %}
       <div class="press__track"{% if loop.index == 2 %} aria-hidden="true"{% endif %}>

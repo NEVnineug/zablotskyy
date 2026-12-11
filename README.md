@@ -54,7 +54,7 @@ src/
     css/main.css     — уся дизайн-система
     js/main.js       — інтерактив (без бібліотек)
     img/             — фото у WebP кількох розмірів
-    fonts/           — Manrope і Playfair Display (OFL)
+    fonts/           — Onest (OFL), змінна товщина 100–900
 tools/
   optimize_images.py — перетворює оригінальні фото у WebP-набори
 ```

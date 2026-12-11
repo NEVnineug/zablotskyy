@@ -97,9 +97,9 @@
       </div>
     </div>
     <div class="drawer__foot">
-      <div class="city-switch" role="group" aria-label="Ваше місто" style="background: var(--cream); justify-self: start">
+      <div class="city-switch" role="group" aria-label="Ваше місто" style="justify-self: start">
         {% for id, c in cities.items() %}
-        <button type="button" data-city="{{ id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" style="color: var(--ink)">{{ c.name }}</button>
+        <button type="button" data-city="{{ id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ c.name }}</button>
         {% endfor %}
       </div>
       <a class="btn btn--ghost btn--block" href="tel:{{ cities.kyiv.phone }}" data-city-phone>{{ icon("phone") }} <span data-city-phone-label>{{ cities.kyiv.phone|phone }}</span></a>

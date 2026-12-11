@@ -196,9 +196,9 @@
     <div class="special-needs reveal">
       <div class="special-needs__body">
         <p class="eyebrow">Лікування під наркозом та складні діти</p>
-        <h2 class="h2">Іноді найкращий візит — той, якого дитина <em class="light" style="color: var(--sun)">не пам'ятає</em></h2>
+        <h2 class="h2">Іноді найкращий візит — той, якого дитина <em>не пам'ятає</em></h2>
         <p class="mt-m">Коли потрібно лікувати багато хворих зубів у маленької дитини (іноді всі 20!) або неможливо досягти співпраці зі старшою дитиною, допомогу надаємо під загальним знеболенням. Це дає змогу мінімізувати неприємні відчуття і вилікувати всі зуби за один візит.</p>
-        <p class="small" style="color: rgba(255,255,255,.6)">Для дітей використовуємо сучасні препарати з дією до 3 годин, тому лікування зазвичай займає два візити. Анестезіолог і анестезист — поруч весь час.</p>
+        <p class="small">Для дітей використовуємо сучасні препарати з дією до 3 годин, тому лікування зазвичай займає два візити. Анестезіолог і анестезист — поруч весь час.</p>
         <div class="indications">
           {% for i in page.indications %}
           <div class="indication">{{ icon("check") }}<span>{{ i }}</span></div>
@@ -206,7 +206,7 @@
         </div>
         <div class="btn-row mt-l">
           <a class="btn btn--sun" href="{{ url('vse-pid-narkozom') }}">Як ми проводимо наркоз {{ icon("arrow") }}</a>
-          {{ book_btn("Обговорити з лікарем", "btn btn--ghost-light", kind="child", service="vse-pid-narkozom") }}
+          {{ book_btn("Обговорити з лікарем", "btn btn--ghost", kind="child", service="vse-pid-narkozom") }}
         </div>
       </div>
       <div class="special-needs__media">{{ img("surgery-room", alt="Операційна з наркозно-дихальною апаратурою", sizes="(max-width: 960px) 100vw, 520px") }}</div>
@@ -273,11 +273,11 @@
 </section>
 
 <!-- ============ RESPONSIBILITY ============ -->
-<section class="section section--ink">
+<section class="section section--tint">
   <div class="container container--narrow center">
-    <p class="eyebrow eyebrow--light" style="justify-content: center">Відповідальність перед дітьми</p>
-    <p class="quote reveal" style="color: #fff">Діти виростуть і запитають, чому в них нерівні зуби і так багато пломб. Рішення відвідувати стоматолога у вашій сім'ї ухвалюєте <em style="color: var(--sun); font-style: italic">ви, а не ваші діти</em>.</p>
-    <p class="mt-l" style="color: rgba(255,255,255,.6)">— професор Ярослав Заблоцький, лікар, батько і дідусь</p>
+    <p class="eyebrow">Відповідальність перед дітьми</p>
+    <p class="quote reveal">Діти виростуть і запитають, чому в них нерівні зуби і так багато пломб. Рішення відвідувати стоматолога у вашій сім'ї ухвалюєте <em>ви, а не ваші діти</em>.</p>
+    <p class="mt-l muted">— професор Ярослав Заблоцький, лікар, батько і дідусь</p>
   </div>
 </section>
 
